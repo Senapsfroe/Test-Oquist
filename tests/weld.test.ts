@@ -16,3 +16,12 @@ describe('weld flame', () => {
     expect((comp.match(/\[-?\d+, -?\d+\]/g) || []).length).toBeGreaterThanOrEqual(5);
   });
 });
+
+describe('weld flame smoothness', () => {
+  it('flicker does not run on the travelling element itself (it made the flame stutter)', () => {
+    const rule = css.match(/\.is-lit \.weld__arc \{[^}]*\}/)?.[0] ?? '';
+    expect(rule).toContain('weld-travel');
+    expect(rule).not.toContain('weld-flicker');
+    expect(css).toMatch(/\.is-lit \.weld__arc::after \{[^}]*weld-flicker/);
+  });
+});

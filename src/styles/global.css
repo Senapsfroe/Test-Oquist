@@ -79,12 +79,13 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; }
 .js-motion .weld:not(.is-lit) .weld__base, .js-motion .weld:not(.is-lit) .weld__glow { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .is-lit .weld__base, .is-lit .weld__glow { stroke-dasharray: 1; stroke-dashoffset: 1; animation: weld-draw 2.2s linear 0.2s forwards; }
 .is-lit .weld__glow { opacity: 0.9; animation: weld-draw 2.2s linear 0.2s forwards, weld-cool 2.5s ease-out 2.4s forwards; }
-.is-lit .weld__arc { animation: weld-travel 2.2s linear 0.2s forwards, weld-flicker 70ms steps(2) 0.2s 32 alternate; }
+.is-lit .weld__arc { animation: weld-travel 2.2s linear 0.2s forwards; }
+.is-lit .weld__arc::after { animation: weld-flicker 80ms steps(2) 0.2s 28 alternate; }
 .is-lit .weld__arc i { animation: weld-spark 520ms ease-out calc(0.2s + var(--d)) 4; }
 @keyframes weld-draw { to { stroke-dashoffset: 0; } }
 @keyframes weld-cool { to { opacity: 0.15; } }
 @keyframes weld-travel { 0% { opacity: 1; transform: translateX(0); } 94% { opacity: 1; } 100% { opacity: 0; transform: translateX(100cqw); } }
-@keyframes weld-flicker { from { scale: 1; } to { scale: 0.78; } }
+@keyframes weld-flicker { from { opacity: 1; } to { opacity: 0.55; } }
 @keyframes weld-spark { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: var(--dx) var(--dy); } }
 
 /* Fakta-rad */

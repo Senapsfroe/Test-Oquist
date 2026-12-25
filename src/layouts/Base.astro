@@ -7,28 +7,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CallButton from '../components/CallButton.astro';
 import { site, img, photos } from '../data/site';
+import { business } from '../data/schema';
 import fDisplay from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
 import fBody from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
 
 interface Props { title: string; description: string; path: string; schema?: object[]; image?: string }
 const { title, description, path, schema = [], image = img(photos.hero.id, 1500) } = Astro.props;
 const canonical = new URL(path, site.url).href;
-const business = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${site.url}/#foretag`,
-  name: site.name,
-  alternateName: site.short,
-  url: site.url + '/',
-  email: site.email,
-  telephone: '+46-930-305 25',
-  image: img(photos.verkstad.id, 1500),
-  taxID: site.orgnr,
-  address: { '@type': 'PostalAddress', streetAddress: site.street, postalCode: site.zip.replace(' ', ''), addressLocality: site.city, addressRegion: site.region, addressCountry: 'SE' },
-  areaServed: ['Västerbotten', 'Västernorrland', 'Norrbotten'],
-  knowsAbout: ['Hydraulik', 'Svetsning', 'Maskinunderhåll', 'Metallbearbetning'],
-  award: 'Årets Företagare i Nordmaling',
-};
 ---
 <!doctype html>
 <html lang="sv">

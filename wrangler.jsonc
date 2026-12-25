@@ -1,5 +1,7 @@
 {
   "name": "mitab-sajt",
+  "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] }
+  // Sätt OFFERT_WEBHOOK som secret: npx wrangler secret put OFFERT_WEBHOOK
 }

@@ -109,7 +109,7 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; }
   .js-motion .cyl__rodgroup { transition: none; animation: cyl-extend linear both; animation-timeline: --services; animation-range: entry 30% exit 70%; }
   .services { view-timeline-name: --services; }
 }
-@keyframes cyl-extend { from { transform: translateY(0); } to { transform: translateY(260px); } }
+@keyframes cyl-extend { from { transform: translateY(0); } to { transform: translateY(140px); } }
 .service-list { list-style: none; margin: 0; padding: 0; }
 .service { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-l); padding-block: var(--space-xl); border-top: var(--line); align-items: center; }
 .service:last-child { border-bottom: var(--line); }

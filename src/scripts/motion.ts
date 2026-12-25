@@ -1,3 +1,4 @@
+export const CYL_TRAVEL = 140;
 export const shouldAnimate = (mq: { matches: boolean }) => !mq.matches;
 
 /** Sätter .js-motion på <html> och startar avslöjanden + cylinder-fallback. */
@@ -22,7 +23,7 @@ export function initMotion(): void {
       ticking = false;
       const r = services.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.7 - r.top) / r.height));
-      rod?.style.setProperty('--cyl', `${Math.round(p * 260)}px`);
+      rod?.style.setProperty('--cyl', `${Math.round(p * CYL_TRAVEL)}px`);
     };
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     update();

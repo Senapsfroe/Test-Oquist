@@ -11,22 +11,28 @@ const page = (title: string, body: string, status: number) =>
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** Leverans: skickas till en webhook (t.ex. e-posttjänst) om OFFERT_WEBHOOK är satt. */
-async function deliver(env: Env, d: Offert): Promise<boolean> {
-  if (!env.OFFERT_WEBHOOK) return false;
-  const r = await fetch(env.OFFERT_WEBHOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
-  return r.ok;
+async function deliver(env: Env, d: Offert): Promise<'sent' | 'off' | 'failed'> {
+  if (!env.OFFERT_WEBHOOK) return 'off';
+  try {
+    const r = await fetch(env.OFFERT_WEBHOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+    return r.ok ? 'sent' : 'failed';
+  } catch { return 'failed'; }
 }
+const mailto = '<p>Mejla oss i stället på <a style="color:#f2c94c" href="mailto:janne@mit-ab.se">janne@mit-ab.se</a>.</p>';
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === '/api/offert' || url.pathname === '/api/offert/') {
       if (req.method !== 'POST') return new Response('Method Not Allowed', { status: 405, headers: { allow: 'POST' } });
-      const form = Object.fromEntries([...(await req.formData()).entries()].map(([k, v]) => [k, String(v)]));
+      let form: Record<string, string>;
+      try { form = Object.fromEntries([...(await req.formData()).entries()].map(([k, v]) => [k, String(v)])); }
+      catch { return page('Något gick fel', '<p>Förfrågan kunde inte läsas.</p>', 400); }
       const r = validateOffert(form);
       if (!r.ok) return page('Något saknas', `<ul>${r.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`, 400);
-      if (!(await deliver(env, r.data)))
-        return page('Formuläret är inte aktiverat ännu', '<p>Mejla oss i stället på <a style="color:#f2c94c" href="mailto:janne@mit-ab.se">janne@mit-ab.se</a>.</p>', 503);
+      const sent = await deliver(env, r.data);
+      if (sent === 'off') return page('Formuläret är inte aktiverat ännu', mailto, 503);
+      if (sent === 'failed') return page('Förfrågan kunde inte skickas just nu', mailto, 502);
       return Response.redirect(new URL('/kontakt/?skickat=1', url).href, 303);
     }
     return env.ASSETS.fetch(req);

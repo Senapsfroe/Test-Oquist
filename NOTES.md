@@ -22,3 +22,5 @@ Alla sex uppgifter i planen är klara på grenen `mitab-sajt`. Inget är deploya
 4. **Kunden bekräftar:** en riktig logga (nu en textlogga "MIT"), och om hero-fotot (en stockbild från nuvarande sajt) ska bytas mot ett eget foto från verkstaden.
 5. **Deploy:** Cloudflare → Workers → Create → koppla GitHub-repot → build `npm run build`, deploy `npx wrangler deploy`. Lägg sedan till domänen, och en regel som skickar www till apex (eller tvärtom, enligt canonical `https://www.mit-ab.se`).
 6. **Google-företagsprofil:** kontrollera att adress och telefon stämmer med sajten.
+- Bekräfta med kunden att ISO 14001-certifikatet är giltigt idag (gamla sajten angav 2004-versionen, som har upphört).
+- Stäm av texterna mot nuvarande sajt en sista gång (granskaren kunde inte nå mit-ab.se).

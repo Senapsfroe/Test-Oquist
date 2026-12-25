@@ -1,6 +1,24 @@
 # NOTES – Maskin & Industriteknik (MITAB)
 
-Pilot för skillen kundhemsidor. Spec: docs/superpowers/specs/2026-12-26-mitab-sajt-design.md · Plan: docs/superpowers/plans/2026-12-26-mitab-sajt.md
+Pilot för skillen kundhemsidor. Spec: `docs/superpowers/specs/2026-12-26-mitab-sajt-design.md` · Plan: `docs/superpowers/plans/2026-12-26-mitab-sajt.md`
 
-## Status
-- [x] Task 1: grund, innehållsdata, tokens
+## Status (2026-12-26)
+Alla sex uppgifter i planen är klara på grenen `mitab-sajt`. Inget är deployat ännu.
+
+## Kvalitet (uppmätt lokalt, Lighthouse mobil)
+- Start: Performance 100 · Accessibility 100 · Best Practices 96 · SEO 100 · CLS 0
+- Om oss, Hydraulik och Kontakt ger samma resultat.
+- Best Practices 96 beror bara på att bilder från Squarespace-CDN:n blockeras i byggmiljön. Kör om mot Cloudflares dev-URL.
+- Ingen horisontell scroll vid 360 px eller 1440 px på någon sida.
+- JS: inline, under 2 kB. CSS: 4,4 kB gzip, inline.
+
+## Kvar att göra
+1. **Bilder:** de pekar just nu på images.squarespace-cdn.com. Lägg kundens originalbilder i `incoming/`, så flyttar vi in dem i repot (astro:assets) innan Squarespace sägs upp.
+2. **Offertformuläret:** sätt `OFFERT_WEBHOOK` (t.ex. en e-posttjänst) med `npx wrangler secret put OFFERT_WEBHOOK`. Utan den visas en sida som hänvisar till e-post (503). Ingen förfrågan tappas tyst.
+3. **[PLATSHÅLLARE]:**
+   - mer text om nybyggnation
+   - länk till kundens miljöpolicy (PDF)
+   - kundens Facebook-adress
+4. **Kunden bekräftar:** en riktig logga (nu en textlogga "MIT"), och om hero-fotot (en stockbild från nuvarande sajt) ska bytas mot ett eget foto från verkstaden.
+5. **Deploy:** Cloudflare → Workers → Create → koppla GitHub-repot → build `npm run build`, deploy `npx wrangler deploy`. Lägg sedan till domänen, och en regel som skickar www till apex (eller tvärtom, enligt canonical `https://www.mit-ab.se`).
+6. **Google-företagsprofil:** kontrollera att adress och telefon stämmer med sajten.

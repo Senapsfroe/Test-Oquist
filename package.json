@@ -15,6 +15,8 @@
     "astro": "^5.18.2"
   },
   "devDependencies": {
+    "culori": "^4.0.2",
+    "lighthouse": "^13.9.1",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"

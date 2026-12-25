@@ -18,7 +18,7 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Etiketter / kapitelnummer */
-.kicker { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; font-size: var(--step--1); color: var(--yellow); display: flex; gap: 0.75rem; align-items: center; margin-bottom: var(--space-s); }
+.kicker { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; font-size: var(--step--1); color: var(--yellow); display: flex; gap: 0.75rem; align-items: center; margin-bottom: var(--space-s); }
 .kicker::before { content: ''; width: 2.5rem; height: 2px; background: currentColor; }
 .lede { font-size: var(--step-1); line-height: 1.45; color: var(--mist); max-width: 52ch; }
 
@@ -37,7 +37,7 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; }
 .logo__text { font-size: 1.15rem; letter-spacing: 0.04em; }
 .logo__text small { display: block; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--muted); font-weight: 500; }
 .nav ul { list-style: none; display: flex; gap: var(--space-m); margin: 0; padding: 0; }
-.nav a { text-decoration: none; font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
+.nav a { text-decoration: none; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
 .nav a[aria-current='page'], .nav a:hover { border-color: var(--yellow); color: var(--mist); }
 .header-call { white-space: nowrap; }
 .menu-toggle { display: none; }

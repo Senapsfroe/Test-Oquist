@@ -14,6 +14,22 @@ export function initMotion(): void {
   }, { rootMargin: '0px 0px -10% 0px' });
   items.forEach((el) => io.observe(el));
 
+  // Svetslågan: tänds när sömmen syns och tänds igen om man scrollar tillbaka
+  const welds = document.querySelectorAll<HTMLElement>('.weld');
+  const wo = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const el = e.target as HTMLElement;
+      if (e.isIntersecting && document.visibilityState === 'visible') {
+        el.classList.remove('is-lit'); void el.offsetWidth; el.classList.add('is-lit');
+      } else if (!e.isIntersecting) el.classList.remove('is-lit');
+    }
+  }, { threshold: 0.6 });
+  welds.forEach((el) => wo.observe(el));
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    welds.forEach((el) => { if (!el.classList.contains('is-lit') && el.getBoundingClientRect().top < innerHeight) el.classList.add('is-lit'); });
+  });
+
   // Fallback för webbläsare utan scroll-driven animations
   const services = document.querySelector<HTMLElement>('.services');
   if (services && !CSS.supports('animation-timeline: view()')) {

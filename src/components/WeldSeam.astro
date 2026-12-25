@@ -1,7 +1,12 @@
 ---
+const sparks = [[-14, -22], [10, -30], [24, -12], [-26, -8], [4, -38], [30, -26]];
 ---
-<svg class="weld" viewBox="0 0 540 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <path class="weld__glow" d="M0 7 L540 7" pathLength="1" />
-  <path class="weld__base" d="M0 7 L540 7" pathLength="1" />
-  <circle class="weld__tip" r="4" cx="0" cy="0" />
-</svg>
+<div class="weld" aria-hidden="true">
+  <svg viewBox="0 0 540 14" preserveAspectRatio="none" focusable="false">
+    <path class="weld__glow" d="M0 7 L540 7" pathLength="1" />
+    <path class="weld__base" d="M0 7 L540 7" pathLength="1" />
+  </svg>
+  <span class="weld__arc">
+    {sparks.map(([x, y], n) => <i style={`--dx:${x}px;--dy:${y}px;--d:${n * 70}ms`} />)}
+  </span>
+</div>

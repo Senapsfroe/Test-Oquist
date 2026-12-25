@@ -1,0 +1,28 @@
+---
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>{site.name}</h2>
+        <p>Vi arbetar med metallbearbetning samt allt inom hydraulik. Vi säljer även oljor.</p>
+        <p>{site.area}.</p>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={site.phoneHref}>{site.phone}</a></li>
+          <li>{site.street}, {site.zip} {site.city}</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Sidor</h2>
+        <ul>{nav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </div>
+    </div>
+    <p class="legal">© {year} {site.name} · Org.nr {site.orgnr} · Innehar F-skattsedel · Miljöcertifierade enligt ISO 14001</p>
+  </div>
+</footer>

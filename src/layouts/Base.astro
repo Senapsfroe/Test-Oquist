@@ -1,0 +1,71 @@
+---
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CallButton from '../components/CallButton.astro';
+import { site, img, photos } from '../data/site';
+
+interface Props { title: string; description: string; path: string; schema?: object[]; image?: string }
+const { title, description, path, schema = [], image = img(photos.hero.id, 1500) } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${site.url}/#foretag`,
+  name: site.name,
+  alternateName: site.short,
+  url: site.url + '/',
+  email: site.email,
+  telephone: '+46-930-305 25',
+  image: img(photos.verkstad.id, 1500),
+  taxID: site.orgnr,
+  address: { '@type': 'PostalAddress', streetAddress: site.street, postalCode: site.zip.replace(' ', ''), addressLocality: site.city, addressRegion: site.region, addressCountry: 'SE' },
+  areaServed: ['Västerbotten', 'Västernorrland', 'Norrbotten'],
+  knowsAbout: ['Hydraulik', 'Svetsning', 'Maskinunderhåll', 'Metallbearbetning'],
+  award: 'Årets Företagare i Nordmaling',
+};
+---
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#1e2228" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://images.squarespace-cdn.com" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script type="application/ld+json" set:html={JSON.stringify([business, ...schema])} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Gå till innehållet</a>
+    <Header path={path} />
+    <main id="innehall"><slot /></main>
+    <Footer />
+    <CallButton />
+    <script>
+      import { initMotion } from '../scripts/motion';
+      initMotion();
+      const t = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const n = document.getElementById('huvudmeny');
+      t?.addEventListener('click', () => {
+        const open = t.getAttribute('aria-expanded') !== 'true';
+        t.setAttribute('aria-expanded', String(open));
+        n?.setAttribute('data-open', String(open));
+      });
+    </script>
+  </body>
+</html>

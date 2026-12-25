@@ -1,0 +1,7 @@
+---
+// Baserad på Aceternity UI "Infinite Moving Cards" (gratis komponent), omskriven utan React.
+import { site } from '../data/site';
+---
+<section class="marquee" aria-label="Alltid i lager">
+  <ul>{site.stock.map((s) => <li>{s}</li>)}</ul>
+</section>

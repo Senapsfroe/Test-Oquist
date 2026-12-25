@@ -14,6 +14,23 @@ export function initMotion(): void {
   }, { rootMargin: '0px 0px -10% 0px' });
   items.forEach((el) => io.observe(el));
 
+  // Lagerband: dubblera listan (dold för skärmläsare) och starta loopen
+  document.querySelectorAll<HTMLElement>('.marquee').forEach((m) => {
+    const ul = m.querySelector('ul');
+    if (!ul) return;
+    [...ul.children].forEach((li) => { const c = li.cloneNode(true) as HTMLElement; c.setAttribute('aria-hidden', 'true'); ul.appendChild(c); });
+    m.classList.add('is-ready');
+  });
+
+  // Card spotlight: skenet följer pekaren
+  document.addEventListener('pointermove', (e) => {
+    const card = (e.target as Element)?.closest?.('.card') as HTMLElement | null;
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+
   // Svetslågan: tänds när sömmen syns och tänds igen om man scrollar tillbaka
   const welds = document.querySelectorAll<HTMLElement>('.weld');
   const wo = new IntersectionObserver((entries) => {

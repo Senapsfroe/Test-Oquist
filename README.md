@@ -9,3 +9,5 @@ Byggd med Astro och deployad som Cloudflare Worker.
 **Ändra innehåll:** texter, tjänster, omdömen och lagerkatalog finns i `src/data/site.ts`. Färger och typografi finns i `src/styles/tokens.css`.
 
 **Typsnitt:** Barlow och Barlow Condensed (SIL Open Font License), via Fontsource. Bilderna är kundens egna, från den tidigare sajten.
+
+**Effekter:** Spotlight, lagerbandet och Card Spotlight bygger på gratiskomponenter från Aceternity UI (ui.aceternity.com), som får användas kommersiellt. De är omskrivna utan React.

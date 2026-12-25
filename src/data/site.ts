@@ -87,6 +87,8 @@ export const site = {
       image: P.sparrens,
     },
   ] satisfies Service[],
+  // Från kundens sajt: "oljor, plåt, slang, hydraultillbehör och gasol", tätningar/skrapringar/o-ringar, Hydroscand (slangar till kopplingar)
+  stock: ['Hydraulolja', 'Smörjmedel', 'Slangar', 'Kopplingar', 'Hydraultillbehör', 'Tätningar', 'Skrapringar', 'O-ringar', 'Gasol', 'Plåt'],
   testimonials: [
     { name: 'Leif Åke Holmlund', role: 'Underhållschef', company: 'Olofsfors AB',
       quote: 'Vi har ett mycket gott samarbete med MITAB som är en certifierad och mycket serviceinriktad leverantör som ställer upp på ett fantastiskt sätt när det krävs. Både som leverantör på reservdelar/teknisk hjälp.' },

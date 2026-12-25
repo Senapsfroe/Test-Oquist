@@ -88,6 +88,23 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; }
 @keyframes weld-flicker { from { opacity: 1; } to { opacity: 0.55; } }
 @keyframes weld-spark { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: var(--dx) var(--dy); } }
 
+/* Spotlight (Aceternity) – syns stilla utan JS, sveper in med JS */
+.spotlight { position: absolute; z-index: -1; pointer-events: none; top: -40%; left: -10%; width: 138%; height: 169%; }
+@media (min-width: 1024px) { .spotlight { width: 84%; top: -55%; left: -5%; } }
+.js-motion .spotlight { opacity: 0; animation: spotlight 2s ease 0.4s forwards; }
+@keyframes spotlight { 0% { opacity: 0; transform: translate(-22%, -22%) scale(0.5); } 100% { opacity: 1; transform: translate(0, 0) scale(1); } }
+
+/* Lagerband (Aceternity Infinite Moving Cards) */
+.marquee { overflow: hidden; border-bottom: var(--line); padding-block: var(--space-m);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+.marquee ul { list-style: none; margin: 0; padding: 0 1.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-s) var(--space-l); }
+.marquee li { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: var(--step-1); letter-spacing: 0.04em; white-space: nowrap; display: flex; align-items: center; gap: var(--space-l); }
+.marquee li::after { content: ''; width: 0.55rem; height: 0.55rem; background: var(--yellow); transform: rotate(45deg); }
+.js-motion .marquee.is-ready ul { flex-wrap: nowrap; justify-content: flex-start; width: max-content; padding: 0; animation: marquee 40s linear infinite; }
+.js-motion .marquee.is-ready li { padding-right: var(--space-l); }
+.marquee:hover ul, .marquee:focus-within ul { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
 /* Fakta-rad */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); border-top: var(--line); border-bottom: var(--line); }
 .facts > div { padding: var(--space-m); border-left: var(--line); display: grid; gap: 0.4rem; align-content: start; }
@@ -148,6 +165,13 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; }
 .card__body { padding: var(--space-m); display: flex; flex-direction: column; gap: var(--space-xs); flex: 1; }
 .card h2, .card h3 { font-size: var(--step-1); margin: 0; }
 .card a.more { margin-top: auto; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }
+
+/* Card spotlight (Aceternity) – skenet följer pekaren */
+.card, .service { position: relative; }
+.card::before { content: ''; position: absolute; inset: -1px; pointer-events: none; opacity: 0; transition: opacity 300ms; z-index: 1;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), oklch(0.84 0.17 90 / 0.16), transparent 75%); }
+.card:hover::before { opacity: 1; }
+.card:hover { border-color: oklch(0.84 0.17 90 / 0.5); }
 
 /* Delad layout */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-xl); align-items: center; }

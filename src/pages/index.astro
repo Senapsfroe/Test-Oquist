@@ -4,6 +4,8 @@ import Photo from '../components/Photo.astro';
 import WeldSeam from '../components/WeldSeam.astro';
 import Cylinder from '../components/Cylinder.astro';
 import Cta from '../components/Cta.astro';
+import Spotlight from '../components/Spotlight.astro';
+import Marquee from '../components/Marquee.astro';
 import { site, photos } from '../data/site';
 ---
 <Base
@@ -13,6 +15,7 @@ import { site, photos } from '../data/site';
 >
   <section class="hero">
     <Photo class="hero__img" photo={photos.hero} sizes="100vw" eager />
+    <Spotlight />
     <div class="wrap">
       <p class="kicker">Rundvik · Västerbotten</p>
       <h1>Helhetslösning för montage, hydraulik och svets.</h1>
@@ -33,6 +36,8 @@ import { site, photos } from '../data/site';
       <div><strong>Längs E4:an</strong><span>Mellan Umeå och Örnsköldsvik</span></div>
     </div>
   </div>
+
+  <Marquee />
 
   <section class="section" aria-labelledby="tjanster-rubrik">
     <div class="wrap">

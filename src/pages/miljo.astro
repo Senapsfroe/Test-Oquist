@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Cta from '../components/Cta.astro';
+import { photos } from '../data/site';
+import { breadcrumb } from '../data/schema';
+const crumbs = [{ href: '/miljo/', label: 'Miljö' }];
+---
+<Base title="Miljö – miljöcertifierade enligt ISO 14001 | Maskin & Industriteknik"
+  description="MITAB i Rundvik är miljöcertifierade enligt SS-EN ISO 14001. Så arbetar vi med utsläpp, avfall, naturresurser och energi."
+  path="/miljo/" schema={[breadcrumb(crumbs)]}>
+  <section class="hero hero--page">
+    <Photo class="hero__img" photo={photos.miljo} sizes="100vw" eager />
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>Alltid med miljön i åtanke</h1>
+      <p class="lede">Maskin &amp; Industriteknik är miljöcertifierade enligt SS-EN ISO 14001, som granskas av en tredje part minst en gång om året.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap prose">
+      <h2>Vårt miljöledningssystem</h2>
+      <p>MITAB arbetar alltid med miljön i åtanke. För att miljösäkra vår verksamhet är vi miljöcertifierade enligt SS-EN ISO 14001:2004. Med det miljöledningssystem som ISO 14001:2004 innebär kan vi hantera och ta kontroll över betydande miljöaspekter såsom utsläpp, avfallshantering, användning av naturtillgångar och energianvändning.</p>
+      <p>Genom att arbeta enligt ISO 14001:2004 kan vi på ett mätbart sätt utvärdera och förbättra vårt miljöarbete, vilket gör det till en naturlig del av verksamheten.</p>
+      <h2>Vad är ISO 14001?</h2>
+      <p>ISO 14001 är en internationell standard för miljöledningssystem. Standarden hjälper företag och organisationer att bedriva ett strukturerat miljöarbete. Den säger vad som måste göras, men inte hur – det beslutar företaget själv och preciserar i sitt miljöledningssystem.</p>
+      <p>Miniminivån är att följa gällande miljölagstiftning och att miljöarbetet inriktas på de viktigaste miljöfrågorna. Systemet ger en arbetsmodell där miljöarbetet hela tiden ska förbättras. För att få vara certifierat måste miljöledningssystemet revideras av en tredje part minst en gång om året.</p>
+      <p>[PLATSHÅLLARE: länk till kundens policydokument (PDF) läggs in här]</p>
+    </div>
+  </section>
+  <Cta />
+</Base>

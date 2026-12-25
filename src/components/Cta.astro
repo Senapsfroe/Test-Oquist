@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+const { title = 'Står maskinen still? Vi finns ett samtal bort.' } = Astro.props;
+---
+<section class="cta" aria-label="Kontakta oss">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <div class="btns" style="margin:0">
+      <a class="btn" href={site.phoneHref}>Ring {site.phone}</a>
+      <a class="btn btn--ghost" href="/kontakt/">Begär offert</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Cta from '../components/Cta.astro';
+import { photos } from '../data/site';
+import { breadcrumb } from '../data/schema';
+const crumbs = [{ href: '/om-oss/', label: 'Om oss' }];
+---
+<Base title="Om oss – familjeföretaget i Rundvik | Maskin & Industriteknik"
+  description="Familjeägt verkstadsföretag i Rundvik längs E4:an mellan Umeå och Örnsköldsvik. Över 20 års erfarenhet inom hydraulik, koppling och svets."
+  path="/om-oss/" schema={[breadcrumb(crumbs)]}>
+  <section class="hero hero--page">
+    <Photo class="hero__img" photo={photos.vyUte} sizes="100vw" eager />
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>Maskiner som står still, hydraulik som läcker och tid som inte räcker till.</h1>
+      <p class="lede">Vi vet hur det känns när något inte fungerar som det ska. Maskin &amp; Industriteknik är ett familjeägt verkstadsföretag i Rundvik med över 20 års erfarenhet inom hydraulik, koppling och svets.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose" data-reveal>
+        <p class="kicker">Var vi finns</p>
+        <h2>Ett snabbt stopp längs E4:an</h2>
+        <p>Vi jobbar för dig – stora som små aktörer – från Sundsvall i söder till Luleå i norr. Strategiskt placerade längs E4:an mellan Umeå och Örnsköldsvik är vi ett enkelt och snabbt stopp när något behöver lösas, oavsett om det handlar om en akut åtgärd eller ett långsiktigt samarbete.</p>
+        <p>Vi har nära till Hörnefors, Vännäs och omkringliggande orter och är lättillgängliga både norrut, söderut och inåt landet. Med två fullt utrustade verkstäder och flera servicebilar tar vi hand om era maskiner, fordon och system med samma omsorg som om det vore våra egna.</p>
+      </div>
+      <Photo photo={photos.skopa} />
+    </div>
+  </section>
+  <section class="section section--light">
+    <div class="wrap split">
+      <Photo photo={photos.agarna} />
+      <div class="prose" data-reveal>
+        <p class="kicker">Familjeägt</p>
+        <h2>Jan och Åsa Boberg</h2>
+        <p>Maskin &amp; Industriteknik ägs och drivs av Jan Boberg. Med lång erfarenhet och starkt yrkeskunnande har han, tillsammans med Åsa Boberg och ett engagerat team av medarbetare, byggt upp verksamheten med fokus på kvalitet och långsiktighet.</p>
+        <p>Vi är stolta över att ha uppmärksammats genom utmärkelsen Årets Företagare i Nordmaling, vilket vi ser som ett kvitto på det ansvar och den yrkesstolthet som präglar vår verksamhet.</p>
+      </div>
+    </div>
+  </section>
+  <Cta title="Behöver du hjälp direkt – eller ett långsiktigt upplägg?" />
+</Base>

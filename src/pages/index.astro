@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import WeldSeam from '../components/WeldSeam.astro';
+import Cylinder from '../components/Cylinder.astro';
+import Cta from '../components/Cta.astro';
+import { site, photos } from '../data/site';
+---
+<Base
+  title="Hydraulik, svets & maskinservice i Rundvik | Maskin & Industriteknik"
+  description="Licensierade svetsare, mekaniker och hydraultekniker i Rundvik, Västerbotten. Service, reparation, hydraulik och nybyggnation – från Sundsvall till Luleå."
+  path="/"
+>
+  <section class="hero">
+    <Photo class="hero__img" photo={photos.hero} sizes="100vw" eager />
+    <div class="wrap">
+      <p class="kicker">Rundvik · Västerbotten</p>
+      <h1>Helhetslösning för montage, hydraulik och svets.</h1>
+      <WeldSeam />
+      <p class="lede">Maskin &amp; Industriteknik (MITAB) i Rundvik reparerar och underhåller maskiner, hydraulik och fordon åt storindustri, åkerier och mindre aktörer – från Sundsvall i söder till Luleå i norr.</p>
+      <div class="btns">
+        <a class="btn" href={site.phoneHref}>Ring {site.phone}</a>
+        <a class="btn btn--ghost" href="/kontakt/">Begär offert</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="facts" aria-label="Kort om oss">
+      <div><strong>20+ år</strong><span>inom hydraulik, koppling och svets</span></div>
+      <div><strong>2 verkstäder</strong><span>och flera servicebilar</span></div>
+      <div><strong>ISO 14001</strong><span>miljöcertifierade</span></div>
+      <div><strong>Längs E4:an</strong><span>mellan Umeå och Örnsköldsvik</span></div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="tjanster-rubrik">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <p class="kicker">Våra tjänster</p>
+          <h2 id="tjanster-rubrik">Vi håller hjulen – och cylindrarna – i rörelse</h2>
+        </div>
+        <p class="lede">{site.intro}</p>
+      </div>
+      <div class="services">
+        <Cylinder />
+        <ol class="service-list">
+          {site.services.map((s) => (
+            <li class="service" data-reveal>
+              <div>
+                <span class="service__nr" aria-hidden="true">{s.nr}</span>
+                <h3>{s.title}</h3>
+                <p>{s.short}</p>
+                <a class="service__link" href={`/tjanster/${s.slug}/`}>Läs mer<span class="visually-hidden"> om {s.title.toLowerCase()}</span> →</a>
+              </div>
+              <Photo photo={s.image} />
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light" aria-labelledby="lager-rubrik">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="kicker">Butik &amp; Lager</p>
+        <h2 id="lager-rubrik">Delar och förbrukning – direkt från hyllan</h2>
+        <p>Vi har ett stort utbud och lager av oljor, plåt, slang, hydraultillbehör och gasol. Alltid minst 400 liter hydraulolja på lager.</p>
+        <a class="btn" href="/butik-lager/">Se vad vi har i lager</a>
+      </div>
+      <Photo photo={photos.verkstad} />
+    </div>
+  </section>
+
+  <section class="section section--steel" aria-labelledby="omdomen-rubrik">
+    <div class="wrap">
+      <p class="kicker">Det här säger våra kunder</p>
+      <h2 id="omdomen-rubrik">Förtroende från storindustrin</h2>
+      <div class="quotes">
+        {site.testimonials.map((t) => (
+          <figure class="quote" data-reveal>
+            <blockquote><p>{t.quote}</p></blockquote>
+            <figcaption><strong>{t.name}</strong>{t.role}, {t.company}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="om-rubrik">
+    <div class="wrap split">
+      <Photo photo={photos.aretsForetagare} />
+      <div data-reveal>
+        <p class="kicker">Familjeägt</p>
+        <h2 id="om-rubrik">Årets Företagare i Nordmaling</h2>
+        <p>Maskin &amp; Industriteknik är ett familjeägt företag som ägs och drivs av Jan Boberg. Tillsammans med Åsa Boberg och ett engagerat team har han byggt upp verksamheten med fokus på kvalitet och långsiktighet.</p>
+        <a class="btn btn--ghost" href="/om-oss/">Mer om oss</a>
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

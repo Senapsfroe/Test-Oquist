@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { site, type Service } from '../../data/site';
+import { breadcrumb, service } from '../../data/schema';
+export function getStaticPaths() { return site.services.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props as { s: Service };
+const path = `/tjanster/${s.slug}/`;
+const crumbs = [{ href: '/tjanster/', label: 'Tjänster' }, { href: path, label: s.title }];
+const others = site.services.filter((o) => o.slug !== s.slug);
+---
+<Base title={`${s.title} i Rundvik, Västerbotten | Maskin & Industriteknik`} description={`${s.short} MITAB i Rundvik – ${site.area.toLowerCase()}.`}
+  path={path} schema={[breadcrumb(crumbs), service(s.title, s.short, path)]}>
+  <section class="hero hero--page">
+    <Photo class="hero__img" photo={s.image} sizes="100vw" eager />
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>{s.title}</h1>
+      <p class="lede">{s.short} Utförs av Maskin &amp; Industriteknik i Rundvik, Västerbotten, för kunder från Sundsvall till Luleå.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose" data-reveal>
+        <p class="kicker">Tjänst {s.nr}</p>
+        <h2>Så hjälper vi dig</h2>
+        {s.body.map((p) => <p>{p}</p>)}
+        <ul class="checks">{s.points.map((p) => <li>{p}</li>)}</ul>
+        <a class="btn" href="/kontakt/">Begär offert</a>
+      </div>
+      <Photo photo={s.image} />
+    </div>
+  </section>
+  <section class="section section--steel" aria-labelledby="fler">
+    <div class="wrap">
+      <h2 id="fler">Fler tjänster</h2>
+      <div class="cards">
+        {others.map((o) => (
+          <article class="card"><div class="card__body"><p class="kicker" style="margin:0">{o.nr}</p><h3>{o.title}</h3><p>{o.short}</p><a class="more" href={`/tjanster/${o.slug}/`}>Läs mer<span class="visually-hidden"> om {o.title.toLowerCase()}</span> →</a></div></article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

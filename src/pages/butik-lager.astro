@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Cta from '../components/Cta.astro';
+import { site, photos } from '../data/site';
+import { breadcrumb } from '../data/schema';
+const crumbs = [{ href: '/butik-lager/', label: 'Butik & Lager' }];
+---
+<Base title="Butik & Lager: hydraulolja, slang, tätningar & gasol | MITAB Rundvik"
+  description="Tätningar och O-ringar, oljor från Agrol, slang och kopplingar från Hydroscand samt gasol från AGA – i lager hos MITAB i Rundvik."
+  path="/butik-lager/" schema={[breadcrumb(crumbs)]}>
+  <section class="hero hero--page">
+    <Photo class="hero__img" photo={photos.lager} sizes="100vw" eager />
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>Vi har alltid ett stort lager med produkter redo</h1>
+      <p class="lede">I butiken i Rundvik finns oljor, plåt, slang, hydraultillbehör och gasol. Ring eller mejla för pris och tillgång – eller kom förbi.</p>
+    </div>
+  </section>
+  <section class="section section--light">
+    <div class="wrap">
+      <div class="cards">
+        {site.catalog.map((c) => (
+          <article class="card" data-reveal>
+            <Photo photo={c.image} sizes="(max-width: 760px) 100vw, 25vw" />
+            <div class="card__body">
+              <h2>{c.title}</h2>
+              <p>{c.text}</p>
+              {c.link && <a class="more" href={c.link} rel="noopener">Om sortimentet →</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta title="Fråga efter delen – vi kollar lagret direkt." />
+</Base>

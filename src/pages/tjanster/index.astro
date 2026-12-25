@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Cta from '../../components/Cta.astro';
+import { site, photos } from '../../data/site';
+import { breadcrumb } from '../../data/schema';
+const crumbs = [{ href: '/tjanster/', label: 'Tjänster' }];
+---
+<Base title="Tjänster: maskinservice, hydraulik, svets & nybyggnation | MITAB Rundvik"
+  description="Maskinunderhåll, hydraulik, svetsning och nybyggnation av skopor, plogar och spårrensare. Verkstäder i Rundvik och servicebilar från Sundsvall till Luleå."
+  path="/tjanster/" schema={[breadcrumb(crumbs)]}>
+  <section class="hero hero--page">
+    <Photo class="hero__img" photo={photos.skopa} sizes="100vw" eager />
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>Tjänster för maskiner, hydraulik och stål</h1>
+      <p class="lede">MITAB utför service, reparation och nybyggnation inom det verkstadsmekaniska området – i egna verkstäder i Rundvik eller på plats med fullt utrustade servicebilar.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="cards">
+        {site.services.map((s) => (
+          <article class="card" data-reveal>
+            <Photo photo={s.image} sizes="(max-width: 760px) 100vw, 25vw" />
+            <div class="card__body">
+              <p class="kicker" style="margin:0">{s.nr}</p>
+              <h2>{s.title}</h2>
+              <p>{s.short}</p>
+              <a class="more" href={`/tjanster/${s.slug}/`}>Läs mer<span class="visually-hidden"> om {s.title.toLowerCase()}</span> →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>

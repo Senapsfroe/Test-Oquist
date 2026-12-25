@@ -1,5 +1,7 @@
 ---
-const sparks = [[-14, -22], [10, -30], [24, -12], [-26, -8], [4, -38], [30, -26]];
+// [dx, dy, storlek, tid] – gnistor som sprutar bakåt/uppåt och faller
+const sparks = [[-18, -26, 3, 620], [-30, -14, 2, 540], [-8, -38, 3, 700], [-40, -30, 2, 660], [-24, -44, 2, 760], [6, -30, 3, 580],
+  [-46, -8, 2, 520], [-14, -18, 4, 480], [-34, -40, 2, 720], [12, -20, 2, 560], [-52, -22, 2, 640], [-4, -50, 2, 800], [-26, -6, 3, 500], [-60, -36, 2, 780]];
 ---
 <div class="weld" aria-hidden="true">
   <svg viewBox="0 0 540 14" preserveAspectRatio="none" focusable="false">
@@ -7,6 +9,6 @@ const sparks = [[-14, -22], [10, -30], [24, -12], [-26, -8], [4, -38], [30, -26]
     <path class="weld__base" d="M0 7 L540 7" pathLength="1" />
   </svg>
   <span class="weld__arc">
-    {sparks.map(([x, y], n) => <i style={`--dx:${x}px;--dy:${y}px;--d:${n * 70}ms`} />)}
+    {sparks.map(([x, y, sz, t], n) => <i style={`--dx:${x}px;--dy:${y}px;--s:${sz}px;--t:${t}ms;--d:${(n * 53) % 400}ms`} />)}
   </span>
 </div>

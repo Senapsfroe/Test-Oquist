@@ -4,9 +4,10 @@ import { site } from '../src/data/site';
 const css = readFileSync('src/styles/global.css', 'utf8');
 
 describe('Aceternity-inspired effects', () => {
-  it('spotlight component exists and only animates under .js-motion', () => {
-    expect(existsSync('src/components/Spotlight.astro')).toBe(true);
-    expect(css).toMatch(/\.js-motion \.spotlight \{[^}]*animation: spotlight/);
+  it('diagonal spotlight is removed from the hero (user request)', () => {
+    expect(existsSync('src/components/Spotlight.astro')).toBe(false);
+    expect(readFileSync('src/pages/index.astro', 'utf8')).not.toContain('Spotlight');
+    expect(css).not.toContain('.spotlight');
   });
   it('stock marquee uses only items stated on the client site', () => {
     expect(site.stock).toEqual(expect.arrayContaining(['Hydraulolja', 'Slangar', 'Kopplingar', 'O-ringar', 'Gasol', 'Plåt']));

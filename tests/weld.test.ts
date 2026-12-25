@@ -13,7 +13,7 @@ describe('weld flame', () => {
   });
   it('has a visible flame with sparks', () => {
     expect(comp).toContain('weld__arc');
-    expect((comp.match(/\[-?\d+, -?\d+\]/g) || []).length).toBeGreaterThanOrEqual(5);
+    expect((comp.match(/\[-?\d+, -?\d+, \d+, \d+\]/g) || []).length).toBeGreaterThanOrEqual(12);
   });
 });
 
@@ -23,5 +23,13 @@ describe('weld flame smoothness', () => {
     expect(rule).toContain('weld-travel');
     expect(rule).not.toContain('weld-flicker');
     expect(css).toMatch(/\.is-lit \.weld__arc::after \{[^}]*weld-flicker/);
+  });
+});
+
+describe('weld sparks', () => {
+  it('sparks fall with gravity and glow', () => {
+    const kf = css.slice(css.indexOf('@keyframes weld-spark'), css.indexOf('@keyframes weld-spark') + 300);
+    expect(kf).toContain('calc(var(--dy) +');
+    expect(css).toMatch(/\.weld__arc i \{[^}]*box-shadow/);
   });
 });

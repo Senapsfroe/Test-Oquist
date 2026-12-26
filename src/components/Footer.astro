@@ -16,6 +16,7 @@ const year = new Date().getFullYear();
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={site.phoneHref}>{site.phone}</a></li>
           <li>{site.street}, {site.zip} {site.city}</li>
+          {site.facebook && <li><a href={site.facebook} rel="noopener">Facebook</a></li>}
         </ul>
       </div>
       <div>

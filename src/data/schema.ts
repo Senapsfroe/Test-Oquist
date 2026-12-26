@@ -15,6 +15,7 @@ export const business = {
   areaServed: ['Västerbotten', 'Västernorrland', 'Norrbotten'],
   knowsAbout: ['Hydraulik', 'Svetsning', 'Maskinunderhåll', 'Metallbearbetning'],
   award: 'Årets Företagare i Nordmaling',
+  sameAs: [site.facebook].filter(Boolean),
   hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'ISO 14001', credentialCategory: 'certification', about: 'Miljöledningssystem' },
 };
 export const breadcrumb = (items: { href: string; label: string }[]) => ({

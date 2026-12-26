@@ -6,3 +6,9 @@ describe('business schema', () => {
     expect(business.hasCredential).toEqual(expect.objectContaining({ name: 'ISO 14001', credentialCategory: 'certification' }));
   });
 });
+
+describe('social profile', () => {
+  it('links the Facebook page in the business schema', () => {
+    expect(business.sameAs).toContain('https://www.facebook.com/maskinochindustriteknik/');
+  });
+});

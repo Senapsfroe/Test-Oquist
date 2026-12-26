@@ -1,15 +1,43 @@
 ---
+// Hydraulcylinder ritad som SVG: kromad kolvstång, lackerad tub, gavlar med bultar,
+// hydraulanslutningar och fästöron. Kolvstången (cyl__rodgroup) fälls ut vid scroll.
 ---
 <div class="cylinder" aria-hidden="true">
   <svg viewBox="0 0 60 520" preserveAspectRatio="xMidYMin meet" focusable="false">
-    <rect class="cyl__head" x="18" y="0" width="24" height="18" />
-    <rect class="cyl__barrel" x="8" y="18" width="44" height="180" />
-    <line class="cyl__mark" x1="8" y1="60" x2="52" y2="60" />
-    <line class="cyl__mark" x1="8" y1="156" x2="52" y2="156" />
+    <defs>
+      <linearGradient id="cyl-chrome" x1="0" x2="1">
+        <stop offset="0" stop-color="#5f6670" /><stop offset=".18" stop-color="#d9dde3" /><stop offset=".32" stop-color="#ffffff" />
+        <stop offset=".5" stop-color="#aeb4bd" /><stop offset=".72" stop-color="#e9ecf0" /><stop offset="1" stop-color="#4f555e" />
+      </linearGradient>
+      <linearGradient id="cyl-barrel" x1="0" x2="1">
+        <stop offset="0" stop-color="#121417" /><stop offset=".22" stop-color="#3a3f47" /><stop offset=".34" stop-color="#6b727c" />
+        <stop offset=".46" stop-color="#2a2e34" /><stop offset="1" stop-color="#0d0f11" />
+      </linearGradient>
+      <linearGradient id="cyl-steel" x1="0" x2="1">
+        <stop offset="0" stop-color="#4a5059" /><stop offset=".3" stop-color="#c3c8cf" /><stop offset=".55" stop-color="#8d949e" /><stop offset="1" stop-color="#3b4048" />
+      </linearGradient>
+      <linearGradient id="cyl-brass" x1="0" x2="1">
+        <stop offset="0" stop-color="#7a5a1e" /><stop offset=".4" stop-color="#e2c06a" /><stop offset="1" stop-color="#6b4d15" />
+      </linearGradient>
+    </defs>
+
     <g class="cyl__rodgroup">
-      <rect class="cyl__rod" x="23" y="40" width="14" height="180" />
-      <rect class="cyl__head" x="16" y="220" width="28" height="22" />
-      <circle cx="30" cy="231" r="5" fill="var(--graphite)" />
+      <rect x="23" y="60" width="14" height="168" fill="url(#cyl-chrome)" />
+      <rect x="19" y="226" width="22" height="10" rx="1.5" fill="url(#cyl-steel)" />
+      <path d="M17 236 h26 v10 a13 13 0 0 1 -26 0 z" fill="url(#cyl-steel)" stroke="#2b2f35" stroke-width=".8" />
+      <circle class="cyl__eye" cx="30" cy="247" r="6" fill="#1a1d21" stroke="#8d949e" stroke-width="1.5" />
     </g>
+
+    <path d="M17 0 h26 v14 a13 13 0 0 1 -26 0 z" transform="translate(0 2) scale(1 -1) translate(0 -26)" fill="url(#cyl-steel)" stroke="#2b2f35" stroke-width=".8" />
+    <circle class="cyl__eye" cx="30" cy="11" r="6" fill="#1a1d21" stroke="#8d949e" stroke-width="1.5" />
+    <rect x="6" y="24" width="48" height="16" rx="2" fill="url(#cyl-steel)" stroke="#2b2f35" stroke-width=".8" />
+    <circle class="cyl__bolt" cx="12" cy="32" r="2.2" fill="#2b2f35" /><circle class="cyl__bolt" cx="48" cy="32" r="2.2" fill="#2b2f35" />
+    <rect x="9" y="40" width="42" height="150" fill="url(#cyl-barrel)" />
+    <rect x="13" y="42" width="2" height="146" fill="#ffffff" opacity=".12" />
+    <rect x="6" y="190" width="48" height="16" rx="2" fill="url(#cyl-steel)" stroke="#2b2f35" stroke-width=".8" />
+    <circle class="cyl__bolt" cx="12" cy="198" r="2.2" fill="#2b2f35" /><circle class="cyl__bolt" cx="48" cy="198" r="2.2" fill="#2b2f35" />
+    <rect x="18" y="206" width="24" height="6" rx="1" fill="#1a1d21" />
+    <g class="cyl__port"><rect x="51" y="48" width="5" height="9" fill="url(#cyl-steel)" /><path d="M56 46.5 h4 l1.5 2.5 v7 l-1.5 2.5 h-4 z" fill="url(#cyl-brass)" /></g>
+    <g class="cyl__port"><rect x="51" y="173" width="5" height="9" fill="url(#cyl-steel)" /><path d="M56 171.5 h4 l1.5 2.5 v7 l-1.5 2.5 h-4 z" fill="url(#cyl-brass)" /></g>
   </svg>
 </div>

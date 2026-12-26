@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import WeldSeam from '../components/WeldSeam.astro';
 import Cylinder from '../components/Cylinder.astro';
+import CylinderH from '../components/CylinderH.astro';
 import Cta from '../components/Cta.astro';
 import Marquee from '../components/Marquee.astro';
 import { site, photos } from '../data/site';
@@ -49,6 +50,7 @@ import { site, photos } from '../data/site';
       </div>
       <div class="services">
         <Cylinder />
+        <CylinderH />
         <ol class="service-list">
           {site.services.map((s) => (
             <li class="service" data-reveal>

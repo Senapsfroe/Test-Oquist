@@ -1,4 +1,11 @@
 export const CYL_TRAVEL = 140;
+const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+/** Ett steg närmare målet: ger kolven tröghet. */
+export const springStep = (cur: number, target: number, k: number) => (Math.abs(target - cur) < 0.0005 ? target : cur + (target - cur) * k);
+/** 0 när sektionen precis når 60 % av skärmhöjden, 1 när den passerat. */
+export const progressFor = (top: number, height: number, vh: number) => clamp((vh * 0.6 - top) / height, 0, 1);
+/** Vilken tjänst kolven pekar på. */
+export const activeIndex = (p: number, n: number) => clamp(Math.floor(p * n), 0, n - 1);
 export const shouldAnimate = (mq: { matches: boolean }) => !mq.matches;
 
 /** Sätter .js-motion på <html> och startar avslöjanden + cylinder-fallback. */
@@ -47,18 +54,29 @@ export function initMotion(): void {
     welds.forEach((el) => { if (!el.classList.contains('is-lit') && el.getBoundingClientRect().top < innerHeight) el.classList.add('is-lit'); });
   });
 
-  // Fallback för webbläsare utan scroll-driven animations
+  // Hydraulcylindern: ett gemensamt värde (--cylp, 0–1) med tröghet styr kolv, manometer,
+  // slangflöde, mobilcylinder och vilken tjänst som är tänd.
   const services = document.querySelector<HTMLElement>('.services');
-  if (services && !CSS.supports('animation-timeline: view()')) {
-    const rod = services.querySelector<SVGGElement>('.cyl__rodgroup');
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = services.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.7 - r.top) / r.height));
-      rod?.style.setProperty('--cyl', `${Math.round(p * CYL_TRAVEL)}px`);
+  if (services) {
+    const items = [...services.querySelectorAll<HTMLElement>('.service')];
+    let cur = 0, target = 0, raf = 0, last = -1, lastY = scrollY, flowT = 0;
+    const tick = () => {
+      cur = springStep(cur, target, 0.12);
+      services.style.setProperty('--cylp', cur.toFixed(4));
+      const i = activeIndex(cur, items.length);
+      if (i !== last) { items.forEach((el, n) => el.classList.toggle('is-active', n === i)); last = i; }
+      raf = cur !== target ? requestAnimationFrame(tick) : 0;
     };
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    update();
+    const measure = () => { const r = services.getBoundingClientRect(); target = progressFor(r.top, r.height, innerHeight); };
+    addEventListener('scroll', () => {
+      measure();
+      services.dataset.dir = scrollY > lastY ? 'out' : 'in';
+      lastY = scrollY;
+      services.classList.add('is-flowing');
+      clearTimeout(flowT);
+      flowT = window.setTimeout(() => services.classList.remove('is-flowing'), 250);
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    measure(); tick();
   }
 }

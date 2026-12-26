@@ -133,16 +133,25 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; }
 @media (min-width: 1000px) {
   .service-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8rem; }
   .service-list .service:nth-child(even) { margin-top: 6rem; }
-  .cylinder { display: block; position: absolute; top: 0; bottom: 0; left: 50%; width: 5rem; transform: translateX(-50%); pointer-events: none; }
+  .cylinder { display: block; position: absolute; top: 0; bottom: 0; left: 50%; width: 7rem; transform: translateX(-50%); pointer-events: none; }
+  .cylinder-h { display: none; }
   .cylinder svg { position: sticky; top: 7rem; width: 100%; height: min(70vh, 34rem); overflow: visible; }
 }
-.cyl__rodgroup { transform-box: view-box; transform: translateY(0); }
-.js-motion .cyl__rodgroup { transform: translateY(var(--cyl, 0px)); transition: transform 500ms var(--ease-mech); }
-@supports (animation-timeline: view()) {
-  .js-motion .cyl__rodgroup { transition: none; animation: cyl-extend linear both; animation-timeline: --services; animation-range: entry 30% exit 70%; }
-  .services { view-timeline-name: --services; }
-}
-@keyframes cyl-extend { from { transform: translateY(0); } to { transform: translateY(140px); } }
+.cyl__rodgroup { transform-box: view-box; transform: translateY(calc(var(--cylp, 0) * 140px)); }
+.cyl__needle { transform-box: view-box; transform-origin: 66px 22px; transform: rotate(calc(-120deg + var(--cylp, 0) * 230deg)); }
+.cyl__flow { fill: none; stroke: #e2a83a; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 8; opacity: 0; transition: opacity 300ms; }
+.js-motion .services.is-flowing .cyl__flow { opacity: 0.9; animation: oil-flow 600ms linear infinite; }
+.services[data-dir='out'] .cyl__flow--b, .services[data-dir='in'] .cyl__flow--a { animation-direction: reverse; }
+@keyframes oil-flow { to { stroke-dashoffset: -20; } }
+/* Mobil: liggande cylinder som förloppsindikator */
+.cylinder-h { position: sticky; top: 4.6rem; z-index: 5; margin-bottom: var(--space-s); padding-block: 0.4rem; background: color-mix(in oklch, var(--bg) 92%, transparent); }
+.cylinder-h svg { display: block; width: 100%; max-width: 22rem; height: 30px; overflow: visible; }
+.cylh__rod { transform-box: view-box; transform: translateX(calc(var(--cylp, 0) * 120px)); }
+/* Tänd tjänst */
+.js-motion .service .service__nr { color: var(--fg-muted); transition: color 300ms; }
+.js-motion .service.is-active .service__nr { color: var(--accent-text); }
+.js-motion .service img { transition: filter 500ms; }
+.js-motion .service:not(.is-active) img { filter: grayscale(0.85) brightness(1.04); }
 .service-list { list-style: none; margin: 0; padding: 0; }
 .service { display: flex; flex-direction: column-reverse; gap: var(--space-s); padding-block: var(--space-m); border-top: var(--line); }
 .service__nr { font-family: var(--font-display); font-size: var(--step-4); color: var(--accent-text); line-height: 0.9; display: block; margin-bottom: var(--space-xs); }

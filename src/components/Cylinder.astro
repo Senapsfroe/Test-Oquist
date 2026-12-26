@@ -3,7 +3,7 @@
 // hydraulanslutningar och fästöron. Kolvstången (cyl__rodgroup) fälls ut vid scroll.
 ---
 <div class="cylinder" aria-hidden="true">
-  <svg viewBox="0 0 60 520" preserveAspectRatio="xMidYMin meet" focusable="false">
+  <svg viewBox="-20 0 100 520" preserveAspectRatio="xMidYMin meet" focusable="false">
     <defs>
       <linearGradient id="cyl-chrome" x1="0" x2="1">
         <stop offset="0" stop-color="#5f6670" /><stop offset=".18" stop-color="#d9dde3" /><stop offset=".32" stop-color="#ffffff" />
@@ -20,6 +20,12 @@
         <stop offset="0" stop-color="#7a5a1e" /><stop offset=".4" stop-color="#e2c06a" /><stop offset="1" stop-color="#6b4d15" />
       </linearGradient>
     </defs>
+
+    <!-- Hydraulslangar med oljeflöde (a = övre port, b = nedre port) -->
+    <path class="cyl__hose cyl__hose--a" d="M61 52 C72 52 78 58 78 74 L78 560" fill="none" stroke="#15171a" stroke-width="5" stroke-linecap="round" />
+    <path class="cyl__flow cyl__flow--a" d="M61 52 C72 52 78 58 78 74 L78 560" />
+    <path class="cyl__hose cyl__hose--b" d="M61 177 C67 177 70 182 70 196 L70 560" fill="none" stroke="#15171a" stroke-width="5" stroke-linecap="round" />
+    <path class="cyl__flow cyl__flow--b" d="M61 177 C67 177 70 182 70 196 L70 560" />
 
     <g class="cyl__rodgroup">
       <rect x="23" y="60" width="14" height="168" fill="url(#cyl-chrome)" />
@@ -39,5 +45,15 @@
     <rect x="18" y="206" width="24" height="6" rx="1" fill="#1a1d21" />
     <g class="cyl__port"><rect x="51" y="48" width="5" height="9" fill="url(#cyl-steel)" /><path d="M56 46.5 h4 l1.5 2.5 v7 l-1.5 2.5 h-4 z" fill="url(#cyl-brass)" /></g>
     <g class="cyl__port"><rect x="51" y="173" width="5" height="9" fill="url(#cyl-steel)" /><path d="M56 171.5 h4 l1.5 2.5 v7 l-1.5 2.5 h-4 z" fill="url(#cyl-brass)" /></g>
+    <!-- Manometer på övre porten: visaren följer kolvens läge -->
+    <g class="cyl__gauge">
+      <path d="M57 46 L62 30" stroke="url(#cyl-steel)" stroke-width="3" />
+      <circle cx="66" cy="22" r="10" fill="url(#cyl-steel)" />
+      <circle cx="66" cy="22" r="8" fill="#f4f5f7" stroke="#2b2f35" stroke-width=".6" />
+      <path d="M60.3 26.3 A7 7 0 1 1 71.7 26.3" fill="none" stroke="#9aa1ab" stroke-width=".8" />
+      <path d="M70.2 18 A6 6 0 0 1 71.9 24" fill="none" stroke="#c53928" stroke-width="1.6" />
+      <line class="cyl__needle" x1="66" y1="22" x2="66" y2="15.5" stroke="#c53928" stroke-width="1.2" stroke-linecap="round" />
+      <circle cx="66" cy="22" r="1.4" fill="#2b2f35" />
+    </g>
   </svg>
 </div>

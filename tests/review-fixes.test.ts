@@ -14,7 +14,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('review fixes', () => {
   it('cylinder rod stays inside barrel (travel ≤ 140) in JS and CSS', () => {
     expect(CYL_TRAVEL).toBeLessThanOrEqual(140);
-    expect(readFileSync('src/styles/global.css', 'utf8')).toContain(`translateY(${CYL_TRAVEL}px)`);
+    expect(readFileSync('src/styles/global.css', 'utf8')).toContain(`translateY(calc(var(--cylp, 0) * ${CYL_TRAVEL}px))`);
   });
   it('no withdrawn ISO 14001:2004 wording in pages', () => {
     const files = ['src/pages/miljo.astro', 'src/pages/index.astro', 'src/components/Footer.astro'];

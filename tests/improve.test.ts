@@ -14,10 +14,16 @@ describe('design improvements 2026-12-26', () => {
     expect(css).toMatch(/@media \(min-width: 1000px\) \{[^@]*\.service-list \{[^}]*grid-template-columns: 1fr 1fr/);
     expect(css).toMatch(/\.cylinder \{[^}]*left: 50%/);
   });
-  it('home page has an urgent call strip with the phone link', () => {
+  it('urgent message sits in the hero without a second phone number (fewer repeats)', () => {
     const idx = read('src/pages/index.astro');
-    expect(idx).toContain('<Akut />');
-    expect(read('src/components/Akut.astro')).toContain('site.phoneHref');
+    expect(idx).not.toContain('<Akut');
+    const hero = idx.slice(idx.indexOf('<section class="hero">'), idx.indexOf('</section>'));
+    expect(hero).toContain('Akut stopp?');
+    expect((hero.match(/site\.phoneHref/g) || []).length).toBe(1);
+  });
+  it('bottom CTA leads with the quote request, phone second', () => {
+    const cta = read('src/components/Cta.astro');
+    expect(cta.indexOf('/kontakt/')).toBeLessThan(cta.indexOf('site.phoneHref'));
   });
   it('mobile reserves room so the call button never covers text', () => {
     expect(css).toMatch(/@media \(max-width: 860px\) \{\s*body \{ padding-bottom/);

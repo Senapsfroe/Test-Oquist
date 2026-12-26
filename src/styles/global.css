@@ -141,7 +141,8 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; }
 .cyl__needle { transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(calc(-120deg + var(--cylp, 0) * 230deg)); }
 .cyl__flow { fill: none; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 8; opacity: 0; transition: opacity 300ms; }
 .js-motion .services.is-flowing .cyl__flow { opacity: 0.9; animation: oil-flow 600ms linear infinite; }
-.services[data-dir='out'] .cyl__flow--b, .services[data-dir='in'] .cyl__flow--a { animation-direction: reverse; }
+.js-motion .services.is-flowing[data-dir='out'] .cyl__flow--a,
+.js-motion .services.is-flowing[data-dir='in'] .cyl__flow--b { animation-direction: reverse; }
 @keyframes oil-flow { to { stroke-dashoffset: -20; } }
 /* Mobil: liggande cylinder som förloppsindikator */
 .cylinder-h { position: sticky; top: 4.6rem; z-index: 5; margin-bottom: var(--space-s); padding-block: 0.4rem; background: color-mix(in oklch, var(--bg) 92%, transparent); }

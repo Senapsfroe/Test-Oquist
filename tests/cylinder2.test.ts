@@ -60,3 +60,13 @@ describe('cylinder review fixes', () => {
     expect(js).not.toContain("services.style.setProperty('--cylp'");
   });
 });
+
+describe('oil flows in opposite directions, like a real double-acting cylinder', () => {
+  // Dashes move away from the port by default (out of the cylinder). reverse = into the cylinder.
+  it('extending: oil enters the top port (a) and leaves the bottom port (b)', () => {
+    expect(css).toMatch(/\.js-motion \.services\.is-flowing\[data-dir='out'\] \.cyl__flow--a,\s*\.js-motion \.services\.is-flowing\[data-dir='in'\] \.cyl__flow--b \{ animation-direction: reverse; \}/);
+  });
+  it('the old, overridden rule is gone', () => {
+    expect(css).not.toContain(".services[data-dir='out'] .cyl__flow--b, .services[data-dir='in'] .cyl__flow--a");
+  });
+});

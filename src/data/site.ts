@@ -12,6 +12,7 @@ import imgHydraulik from '../assets/img/tjanst-hydraulik.jpg';
 import imgSvets from '../assets/img/tjanst-svets.jpg';
 import imgMaskin from '../assets/img/tjanst-maskinunderhall.jpg';
 import imgLager from '../assets/img/lager-oversikt.jpg';
+import imgNybygg from '../assets/img/tjanst-nybyggnation.jpg';
 const CDN = 'https://images.squarespace-cdn.com/content/v1/65997cf4718a871c96ecb8e6/';
 
 export const img = (id: string | undefined, w: number) => `${CDN}${id}?format=${w}w`;
@@ -25,6 +26,7 @@ const P = {
   hero: { src: imgHero, alt: 'Svetsare i skyddshjälm svetsar ihop en stålbalk i verkstaden', w: 1536, h: 1024 },
   maskin: { src: imgMaskin, alt: 'Mekaniker drar åt en bult på en industrimaskin', w: 1536, h: 1024 },
   hydraulik: { src: imgHydraulik, alt: 'Hydraulslangar och kopplingar på en tung maskin', w: 1536, h: 1024 },
+  nybyggnation: { src: imgNybygg, alt: 'Nysvetsat plogblad i stål under tillverkning i verkstaden', w: 1536, h: 1024 },
   svets: { src: imgSvets, alt: 'Svetsare reparerar en grävskopa', w: 1536, h: 1024 },
   skopa: { id: '328c9541-b908-4e1e-92fa-da7c3379dbe4/renovering_gravskopa.jpg', alt: 'Renovering av grävskopa i verkstaden', w: 1500, h: 1125 },
   verkstad: { id: 'ac6e22d0-e905-4846-900f-6f57f1ce9184/maskin%26industriteknik_rundvik.jpg', alt: 'Maskin & Industritekniks verkstad i Rundvik', w: 1500, h: 1000 },
@@ -101,7 +103,7 @@ export const site = {
         '[PLATSHÅLLARE: kunden fyller i mer om vad som kan byggas på beställning]',
       ],
       points: ['Skopor', 'Plogar', 'Spårrensare', 'Släpvagnar'],
-      image: P.sparrens,
+      image: P.nybyggnation,
     },
   ] satisfies Service[],
   // Från kundens sajt: "oljor, plåt, slang, hydraultillbehör och gasol", tätningar/skrapringar/o-ringar, Hydroscand (slangar till kopplingar)

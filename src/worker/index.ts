@@ -5,7 +5,7 @@ interface Env { ASSETS: { fetch: (r: Request) => Promise<Response> }; OFFERT_WEB
 const page = (title: string, body: string, status: number) =>
   new Response(`<!doctype html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
 <body style="font-family:system-ui;background:#1e2228;color:#eceef1;padding:2rem;line-height:1.6"><h1>${title}</h1>${body}
-<p><a style="color:#f2c94c" href="/kontakt/">← Tillbaka till kontaktsidan</a> · Ring <a style="color:#f2c94c" href="tel:+4693030525">0930-305 25</a></p></body></html>`,
+<p><a style="color:#f07a62" href="/kontakt/">← Tillbaka till kontaktsidan</a> · Ring <a style="color:#f07a62" href="tel:+4693030525">0930-305 25</a></p></body></html>`,
     { status, headers: { 'content-type': 'text/html; charset=utf-8' } });
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -18,7 +18,7 @@ async function deliver(env: Env, d: Offert): Promise<'sent' | 'off' | 'failed'> 
     return r.ok ? 'sent' : 'failed';
   } catch { return 'failed'; }
 }
-const mailto = '<p>Mejla oss i stället på <a style="color:#f2c94c" href="mailto:janne@mit-ab.se">janne@mit-ab.se</a>.</p>';
+const mailto = '<p>Mejla oss i stället på <a style="color:#f07a62" href="mailto:janne@mit-ab.se">janne@mit-ab.se</a>.</p>';
 
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {

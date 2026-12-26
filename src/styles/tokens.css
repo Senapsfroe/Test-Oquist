@@ -1,6 +1,6 @@
 :root {
-  --graphite: oklch(0.22 0.01 250);
-  --graphite-2: oklch(0.27 0.012 250);
+  --graphite: #1c1f24;
+  --graphite-2: #262a31;
   --steel: oklch(0.42 0.015 250);
   --steel-line: oklch(0.36 0.012 250);
   --mist: oklch(0.93 0.005 250);
@@ -8,9 +8,11 @@
   --ink: oklch(0.2 0.01 250);
   --muted: oklch(0.72 0.01 250);
   --muted-dark: oklch(0.45 0.012 250);
-  --yellow: oklch(0.84 0.17 90);
-  --yellow-deep: oklch(0.74 0.16 80);
-  --spark: oklch(0.9 0.12 75);
+  --yellow: #c53928; /* gamla sajtens röda accent (fyllnad) */
+  --accent-text: #f07a62; /* ljusare röd för text på mörk bakgrund */
+  --on-accent: #ffffff;
+  --yellow-deep: #a52e20;
+  --spark: #f59a5b;
 
   --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --font-body: 'Barlow', system-ui, sans-serif;

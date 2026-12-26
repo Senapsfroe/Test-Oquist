@@ -80,7 +80,7 @@ export const site = {
       slug: 'nybyggnation', nr: '04', title: 'Nybyggnation',
       short: 'Vi bygger skopor, plogar, spårrensare och släpvagnar.',
       body: [
-        'Vi bygger nya skopor, plogar och spårrensare – och renoverar befintliga. Vi har även byggt släpvagnar.',
+        'Vi bygger nya skopor, plogar och spårrensare och renoverar befintliga. Vi har även byggt släpvagnar.',
         '[PLATSHÅLLARE: kunden fyller i mer om vad som kan byggas på beställning]',
       ],
       points: ['Skopor', 'Plogar', 'Spårrensare', 'Släpvagnar'],

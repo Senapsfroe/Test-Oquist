@@ -5,11 +5,12 @@ import WeldSeam from '../components/WeldSeam.astro';
 import Cylinder from '../components/Cylinder.astro';
 import Cta from '../components/Cta.astro';
 import Marquee from '../components/Marquee.astro';
+import Akut from '../components/Akut.astro';
 import { site, photos } from '../data/site';
 ---
 <Base
   title="Hydraulik, svets & maskinservice i Rundvik | Maskin & Industriteknik"
-  description="Licensierade svetsare, mekaniker och hydraultekniker i Rundvik, Västerbotten. Service, reparation, hydraulik och nybyggnation – från Sundsvall till Luleå."
+  description="Licensierade svetsare, mekaniker och hydraultekniker i Rundvik, Västerbotten. Service, reparation, hydraulik och nybyggnation från Sundsvall till Luleå."
   path="/"
 >
   <section class="hero">
@@ -18,13 +19,15 @@ import { site, photos } from '../data/site';
       <p class="kicker">Rundvik · Västerbotten</p>
       <h1>Helhetslösning för montage, hydraulik och svets.</h1>
       <WeldSeam />
-      <p class="lede">Maskin &amp; Industriteknik (MITAB) i Rundvik reparerar och underhåller maskiner, hydraulik och fordon åt storindustri, åkerier och mindre aktörer – från Sundsvall i söder till Luleå i norr.</p>
+      <p class="lede">Maskin &amp; Industriteknik (MITAB) i Rundvik reparerar och underhåller maskiner, hydraulik och fordon åt storindustri, åkerier och mindre aktörer, från Sundsvall i söder till Luleå i norr.</p>
       <div class="btns">
         <a class="btn" href={site.phoneHref}>Ring {site.phone}</a>
         <a class="btn btn--ghost" href="/kontakt/">Begär offert</a>
       </div>
     </div>
   </section>
+
+  <Akut />
 
   <div class="wrap">
     <div class="facts" aria-label="Kort om oss">
@@ -42,7 +45,7 @@ import { site, photos } from '../data/site';
       <div class="section__head">
         <div>
           <p class="kicker">Våra tjänster</p>
-          <h2 id="tjanster-rubrik">Vi håller hjulen – och cylindrarna – i rörelse</h2>
+          <h2 id="tjanster-rubrik">Service, hydraulik, svets och nybyggnation</h2>
         </div>
         <p class="lede">{site.intro}</p>
       </div>
@@ -69,7 +72,7 @@ import { site, photos } from '../data/site';
     <div class="wrap split">
       <div data-reveal>
         <p class="kicker">Butik &amp; Lager</p>
-        <h2 id="lager-rubrik">Delar och förbrukning – direkt från hyllan</h2>
+        <h2 id="lager-rubrik">Oljor, slang, hydraultillbehör och gasol i lager</h2>
         <p>Vi har ett stort utbud och lager av oljor, plåt, slang, hydraultillbehör och gasol. Alltid minst 400 liter hydraulolja på lager.</p>
         <a class="btn" href="/butik-lager/">Se vad vi har i lager</a>
       </div>
@@ -79,8 +82,8 @@ import { site, photos } from '../data/site';
 
   <section class="section section--steel" aria-labelledby="omdomen-rubrik">
     <div class="wrap">
-      <p class="kicker">Det här säger våra kunder</p>
-      <h2 id="omdomen-rubrik">Förtroende från storindustrin</h2>
+      <p class="kicker">Kundomdömen</p>
+      <h2 id="omdomen-rubrik">Det här säger våra kunder</h2>
       <div class="quotes">
         {site.testimonials.map((t) => (
           <figure class="quote" data-reveal>

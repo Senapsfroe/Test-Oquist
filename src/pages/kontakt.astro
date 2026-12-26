@@ -6,7 +6,7 @@ import Photo from '../components/Photo.astro';
 import { breadcrumb } from '../data/schema';
 const crumbs = [{ href: '/kontakt/', label: 'Kontakt' }];
 ---
-<Base title="Kontakt & offert – ring 0930-305 25 | Maskin & Industriteknik, Rundvik"
+<Base title="Kontakt & offert: ring 0930-305 25 | Maskin & Industriteknik, Rundvik"
   description="Ring 0930-305 25, mejla janne@mit-ab.se eller skicka en offertförfrågan. Maskin & Industriteknik, Ramvägen 3, 914 41 Rundvik."
   path="/kontakt/" schema={[breadcrumb(crumbs)]}>
   <section class="hero hero--page">
@@ -14,7 +14,7 @@ const crumbs = [{ href: '/kontakt/', label: 'Kontakt' }];
     <div class="wrap">
       <Crumbs items={crumbs} />
       <h1>Vi finns ett samtal bort!</h1>
-      <p class="lede">Ring {site.phone}, mejla {site.email} eller beskriv jobbet i formuläret – så återkommer vi med pris och tid.</p>
+      <p class="lede">Ring {site.phone}, mejla {site.email} eller beskriv jobbet i formuläret, så återkommer vi.</p>
     </div>
   </section>
   <section class="section">

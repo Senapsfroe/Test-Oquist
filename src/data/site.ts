@@ -43,7 +43,7 @@ export const site = {
   region: 'Västerbotten',
   orgnr: '556742-0566',
   area: 'Från Sundsvall i söder till Luleå i norr',
-  facebook: '', // [PLATSHÅLLARE] kundens Facebook-adress
+  facebook: 'https://www.facebook.com/maskinochindustriteknik/',
   intro:
     'Hos oss hittar du licensierade svetsare, erfarna mekaniker och hydraultekniker med bred erfarenhet. Med välutrustade lokaler och servicebilar tar vi hand om era maskiner, fordon och anläggningar.',
   services: [

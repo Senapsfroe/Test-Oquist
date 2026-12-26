@@ -2,8 +2,18 @@
   "kund": "Maskin & Industriteknik (MITAB)",
   "bransch": "verkstad / hydraulik / svets",
   "datum": "2026-12-26",
-  "axlar": { "layout": "redaktionell asymmetrisk", "typografi": "kondenserad versal + humanist", "farg": "mörkt grafit + signalfärg", "hero": "stor typografi + foto + svetssöm", "navigation": "klassisk toppmeny + sticky ringknapp", "rorelse": "precis/mekanisk", "bild": "fullbleed-foto med mörk overlay", "form": "skarpa hörn, linjer", "rytm": "kapitelindelad" },
+  "axlar": {
+    "layout": "redaktionell asymmetrisk",
+    "typografi": "kondenserad versal + humanist",
+    "farg": "ljus bakgrund (vitt/ljusgrått) + mörk hero/sidfot, tegelröd accent #C53928 från kundens gamla sajt",
+    "hero": "stor typografi + foto + svetssöm",
+    "navigation": "klassisk toppmeny + sticky ringknapp",
+    "rorelse": "precis/mekanisk",
+    "bild": "fullbleed-foto med mörk overlay",
+    "form": "skarpa hörn, linjer",
+    "rytm": "kapitelindelad"
+  },
   "typsnitt": "Barlow Condensed + Barlow",
-  "primarfarg": "oklch(0.84 0.17 90)",
+  "primarfarg": "#c53928",
   "url": "https://www.mit-ab.se"
 }

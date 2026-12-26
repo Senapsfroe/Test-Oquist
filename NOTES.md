@@ -18,7 +18,7 @@ Alla sex uppgifter i planen är klara på grenen `mitab-sajt`. Inget är deploya
 - Hydraulcylindern är ritad som SVG och följer scrollen med tröghet. Den tänder den tjänst kolvspetsen är vid och har manometer och slangar med oljeflöde i motsatta riktningar. På mobil är den liggande.
 
 ## Kvar att göra
-1. **Bilder:** de pekar just nu på images.squarespace-cdn.com. Lägg kundens originalbilder i `incoming/`, så flyttar vi in dem i repot (astro:assets) innan Squarespace sägs upp.
+1. **Bilder:** nio illustrationsbilder (hero, tjänster 01–03, lagret och miljö) är genererade med Copilot och ligger i `src/assets/img/`. Astro gör AVIF- och WebP-versioner av dem. Kundens egna foton av Jan och Åsa, utmärkelsen, verkstaden, spårrensaren och släpvagnen pekar fortfarande på images.squarespace-cdn.com. Byt tjänstebilderna mot kundens egna foton om de finns. Lägg kundens originalbilder i `incoming/`, så flyttar vi in dem i repot (astro:assets) innan Squarespace sägs upp.
 2. **Offertformuläret:** sätt `OFFERT_WEBHOOK` (t.ex. en e-posttjänst) med `npx wrangler secret put OFFERT_WEBHOOK`. Utan den visas en sida som hänvisar till e-post (503). Ingen förfrågan tappas tyst.
 3. **[PLATSHÅLLARE]:**
    - mer text om nybyggnation

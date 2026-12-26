@@ -11,3 +11,5 @@ Byggd med Astro och deployad som Cloudflare Worker.
 **Typsnitt:** Barlow och Barlow Condensed (SIL Open Font License), via Fontsource. Bilderna är kundens egna, från den tidigare sajten.
 
 **Effekter:** Spotlight, lagerbandet och Card Spotlight bygger på gratiskomponenter från Aceternity UI (ui.aceternity.com), som får användas kommersiellt. De är omskrivna utan React.
+
+**Bilder:** illustrationsbilderna i `src/assets/img/` är AI-genererade med Microsoft Copilot (2026-12-26) för den här sajten. Övriga foton är kundens egna.

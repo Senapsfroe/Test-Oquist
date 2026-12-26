@@ -12,7 +12,7 @@ import fDisplay from '@fontsource/barlow-condensed/files/barlow-condensed-latin-
 import fBody from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
 
 interface Props { title: string; description: string; path: string; schema?: object[]; image?: string }
-const { title, description, path, schema = [], image = img(photos.hero.id, 1500) } = Astro.props;
+const { title, description, path, schema = [], image = img(photos.verkstad.id, 1500) } = Astro.props;
 const canonical = new URL(path, site.url).href;
 ---
 <!doctype html>

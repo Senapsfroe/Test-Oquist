@@ -13,8 +13,8 @@ describe('old-site red accent keeps AA contrast on the dark background', () => {
     expect(wcagContrast('#ffffff', tok('yellow'))).toBeGreaterThanOrEqual(4.5);
   });
   it('red accent text on graphite ≥ 4.5', () => {
-    expect(wcagContrast(tok('accent-text'), tok('graphite'))).toBeGreaterThanOrEqual(4.5);
-    expect(wcagContrast(tok('accent-text'), tok('graphite-2'))).toBeGreaterThanOrEqual(4.5);
+    expect(wcagContrast('#f07a62', tok('graphite'))).toBeGreaterThanOrEqual(4.5);
+    expect(wcagContrast('#f07a62', tok('graphite-2'))).toBeGreaterThanOrEqual(4.5);
   });
   it('button text is not dark ink on red', () => {
     const css = readFileSync('src/styles/global.css', 'utf8');

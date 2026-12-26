@@ -11,6 +11,7 @@ import imgTatningar from '../assets/img/lager-tatningar.jpg';
 import imgHydraulik from '../assets/img/tjanst-hydraulik.jpg';
 import imgSvets from '../assets/img/tjanst-svets.jpg';
 import imgMaskin from '../assets/img/tjanst-maskinunderhall.jpg';
+import imgLager from '../assets/img/lager-oversikt.jpg';
 const CDN = 'https://images.squarespace-cdn.com/content/v1/65997cf4718a871c96ecb8e6/';
 
 export const img = (id: string | undefined, w: number) => `${CDN}${id}?format=${w}w`;
@@ -36,6 +37,7 @@ const P = {
   olja: { src: imgOlja, alt: 'Oljefat och dunkar på en pall', w: 1536, h: 1024 },
   hydroscand: { src: imgSlang, alt: 'Hydraulslang och kopplingar på lagerhyllor', w: 1536, h: 1024 },
   gasol: { src: imgGasol, alt: 'Gasolflaskor i rad utanför verkstaden', w: 1536, h: 1024 },
+  lagerOversikt: { src: imgLager, alt: 'Lagret med oljedunkar, hydraulslang, tätningar, kopplingar och gasol', w: 1536, h: 1024 },
   miljo: { src: imgMiljo, alt: 'Tallskog vid havet längs Västerbottenskusten', w: 1536, h: 1024 },
   omoss: { id: '1704661844954-HX867SVXVVJ5EG0XVIMM/image-asset.jpeg', alt: 'Maskin & Industriteknik', w: 2500, h: 1667 },
   vyUte: { id: '556a4aaf-b7f3-45bc-8591-c85f972bec52/VyUte.jpg', alt: 'Verkstaden utifrån', w: 1500, h: 1000 },

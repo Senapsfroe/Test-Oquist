@@ -2,10 +2,12 @@ export const CYL_TRAVEL = 140;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 /** Ett steg närmare målet: ger kolven tröghet. */
 export const springStep = (cur: number, target: number, k: number) => (Math.abs(target - cur) < 0.0005 ? target : cur + (target - cur) * k);
-/** 0 när sektionen precis når 60 % av skärmhöjden, 1 när den passerat. */
-export const progressFor = (top: number, height: number, vh: number) => clamp((vh * 0.6 - top) / height, 0, 1);
-/** Vilken tjänst kolven pekar på. */
-export const activeIndex = (p: number, n: number) => clamp(Math.floor(p * n), 0, n - 1);
+/** 0 när cylindern fästs på skärmen, 1 när den släpper: kolven rör sig bara medan den syns stilla. */
+export const stickyProgress = (sectionTop: number, sectionH: number, stickyTop: number, elH: number) =>
+  clamp((stickyTop - sectionTop) / Math.max(1, sectionH - elH), 0, 1);
+/** Index för det värde som ligger närmast y. */
+export const nearestIndex = (centers: number[], y: number) =>
+  centers.reduce((best, c, i) => (Math.abs(c - y) < Math.abs(centers[best] - y) ? i : best), 0);
 export const shouldAnimate = (mq: { matches: boolean }) => !mq.matches;
 
 /** Sätter .js-motion på <html> och startar avslöjanden + cylinder-fallback. */
@@ -59,15 +61,30 @@ export function initMotion(): void {
   const services = document.querySelector<HTMLElement>('.services');
   if (services) {
     const items = [...services.querySelectorAll<HTMLElement>('.service')];
+    const desk = services.querySelector<HTMLElement>('.cylinder');
+    const deskSvg = desk?.querySelector<SVGSVGElement>('svg');
+    const tipEl = desk?.querySelector<SVGElement>('.cyl__rodgroup .cyl__eye');
+    const mob = services.querySelector<HTMLElement>('.cylinder-h');
+    const cyls = [desk, mob].filter(Boolean) as HTMLElement[];
     let cur = 0, target = 0, raf = 0, last = -1, lastY = scrollY, flowT = 0;
+    const isDesk = () => !!desk && desk.offsetParent !== null;
+    const pickActive = () => {
+      const y = isDesk() && tipEl ? (() => { const r = tipEl.getBoundingClientRect(); return r.top + r.height / 2; })() : innerHeight * 0.45;
+      const i = nearestIndex(items.map((el) => { const r = el.getBoundingClientRect(); return (r.top + r.bottom) / 2; }), y);
+      if (i !== last) { items.forEach((el, n) => el.classList.toggle('is-active', n === i)); last = i; }
+    };
     const tick = () => {
       cur = springStep(cur, target, 0.12);
-      services.style.setProperty('--cylp', cur.toFixed(4));
-      const i = activeIndex(cur, items.length);
-      if (i !== last) { items.forEach((el, n) => el.classList.toggle('is-active', n === i)); last = i; }
+      cyls.forEach((el) => el.style.setProperty('--cylp', cur.toFixed(4)));
+      pickActive();
       raf = cur !== target ? requestAnimationFrame(tick) : 0;
     };
-    const measure = () => { const r = services.getBoundingClientRect(); target = progressFor(r.top, r.height, innerHeight); };
+    const measure = () => {
+      const r = services.getBoundingClientRect();
+      const el = isDesk() ? deskSvg : mob;
+      if (!el) return;
+      target = stickyProgress(r.top, r.height, parseFloat(getComputedStyle(el).top) || 0, el.getBoundingClientRect().height);
+    };
     addEventListener('scroll', () => {
       measure();
       services.dataset.dir = scrollY > lastY ? 'out' : 'in';
@@ -77,6 +94,7 @@ export function initMotion(): void {
       flowT = window.setTimeout(() => services.classList.remove('is-flowing'), 250);
       if (!raf) raf = requestAnimationFrame(tick);
     }, { passive: true });
+    addEventListener('resize', () => { measure(); if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
     measure(); tick();
   }
 }

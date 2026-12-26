@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
-import { springStep, activeIndex, progressFor } from '../src/scripts/motion';
+import { springStep, stickyProgress, nearestIndex } from '../src/scripts/motion';
 const css = readFileSync('src/styles/global.css', 'utf8');
 const svg = readFileSync('src/components/Cylinder.astro', 'utf8');
 
@@ -9,17 +9,16 @@ describe('cylinder motion maths', () => {
     expect(springStep(0, 1, 0.2)).toBeCloseTo(0.2);
     expect(springStep(0.5, 0.5, 0.2)).toBe(0.5);
   });
-  it('progressFor is 0 before the section, 1 after, clamped', () => {
-    expect(progressFor(900, 1000, 800)).toBe(0);
-    expect(progressFor(-2000, 1000, 800)).toBe(1);
-    const mid = progressFor(-100, 1000, 800);
-    expect(mid).toBeGreaterThan(0); expect(mid).toBeLessThan(1);
+  it('stickyProgress runs 0→1 only while the cylinder is pinned on screen', () => {
+    // sektion 2000 px hög, cylinder 540 px, fäst 112 px från toppen
+    expect(stickyProgress(112, 2000, 112, 540)).toBe(0);
+    expect(stickyProgress(112 + 540 - 2000, 2000, 112, 540)).toBe(1);
+    expect(stickyProgress(500, 2000, 112, 540)).toBe(0);
+    expect(stickyProgress(112 - 730, 2000, 112, 540)).toBeCloseTo(0.5);
   });
-  it('activeIndex maps progress to one of the services', () => {
-    expect(activeIndex(0, 4)).toBe(0);
-    expect(activeIndex(0.3, 4)).toBe(1);
-    expect(activeIndex(0.99, 4)).toBe(3);
-    expect(activeIndex(1, 4)).toBe(3);
+  it('nearestIndex picks the service closest to the rod tip', () => {
+    expect(nearestIndex([100, 400, 700, 1000], 520)).toBe(1);
+    expect(nearestIndex([100, 400, 700, 1000], 900)).toBe(3);
   });
 });
 
@@ -41,7 +40,23 @@ describe('cylinder details', () => {
     expect(existsSync('src/components/CylinderH.astro')).toBe(true);
     expect(css).toMatch(/\.cylinder-h \{/);
   });
-  it('inactive services are dimmed only when motion is on', () => {
-    expect(css).toMatch(/\.js-motion \.service:not\(\.is-active\) img \{[^}]*filter/);
+
+});
+
+describe('cylinder review fixes', () => {
+  it('hoses fade out instead of ending abruptly', () => {
+    expect(svg).toContain('id="cyl-hosefade"');
+    expect(svg).toMatch(/class="cyl__hose[^"]*"[^>]*stroke="url\(#cyl-hosefade\)"/);
+  });
+  it('gauge is enlarged and needle rotates around its own pivot', () => {
+    expect(svg).toMatch(/class="cyl__gauge" transform="[^"]*scale\(1\.[4-9]/);
+    expect(css).toMatch(/\.cyl__needle \{[^}]*transform-box: fill-box/);
+  });
+  it('hover or keyboard focus lights a service, and dimming is gentle', () => {
+    expect(css).toMatch(/\.js-motion \.service:not\(\.is-active\):not\(:hover\):not\(:focus-within\) img \{[^}]*grayscale\(0\.[1-6]/);
+  });
+  it('progress is written on the cylinders only, not the whole section', () => {
+    const js = readFileSync('src/scripts/motion.ts', 'utf8');
+    expect(js).not.toContain("services.style.setProperty('--cylp'");
   });
 });

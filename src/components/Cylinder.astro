@@ -16,16 +16,22 @@
       <linearGradient id="cyl-steel" x1="0" x2="1">
         <stop offset="0" stop-color="#4a5059" /><stop offset=".3" stop-color="#c3c8cf" /><stop offset=".55" stop-color="#8d949e" /><stop offset="1" stop-color="#3b4048" />
       </linearGradient>
+      <linearGradient id="cyl-hosefade" gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="0" y2="500">
+        <stop offset="0" stop-color="#15171a" /><stop offset="1" stop-color="#15171a" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="cyl-flowfade" gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="0" y2="500">
+        <stop offset="0" stop-color="#e2a83a" /><stop offset="1" stop-color="#e2a83a" stop-opacity="0" />
+      </linearGradient>
       <linearGradient id="cyl-brass" x1="0" x2="1">
         <stop offset="0" stop-color="#7a5a1e" /><stop offset=".4" stop-color="#e2c06a" /><stop offset="1" stop-color="#6b4d15" />
       </linearGradient>
     </defs>
 
     <!-- Hydraulslangar med oljeflöde (a = övre port, b = nedre port) -->
-    <path class="cyl__hose cyl__hose--a" d="M61 52 C72 52 78 58 78 74 L78 560" fill="none" stroke="#15171a" stroke-width="5" stroke-linecap="round" />
-    <path class="cyl__flow cyl__flow--a" d="M61 52 C72 52 78 58 78 74 L78 560" />
-    <path class="cyl__hose cyl__hose--b" d="M61 177 C67 177 70 182 70 196 L70 560" fill="none" stroke="#15171a" stroke-width="5" stroke-linecap="round" />
-    <path class="cyl__flow cyl__flow--b" d="M61 177 C67 177 70 182 70 196 L70 560" />
+    <path class="cyl__hose cyl__hose--a" d="M61 52 C72 52 78 58 78 74 L78 500" fill="none" stroke="url(#cyl-hosefade)" stroke-width="5" stroke-linecap="round" />
+    <path class="cyl__flow cyl__flow--a" d="M61 52 C72 52 78 58 78 74 L78 500" stroke="url(#cyl-flowfade)" />
+    <path class="cyl__hose cyl__hose--b" d="M61 177 C67 177 70 182 70 196 L70 500" fill="none" stroke="url(#cyl-hosefade)" stroke-width="5" stroke-linecap="round" />
+    <path class="cyl__flow cyl__flow--b" d="M61 177 C67 177 70 182 70 196 L70 500" stroke="url(#cyl-flowfade)" />
 
     <g class="cyl__rodgroup">
       <rect x="23" y="60" width="14" height="168" fill="url(#cyl-chrome)" />
@@ -46,7 +52,7 @@
     <g class="cyl__port"><rect x="51" y="48" width="5" height="9" fill="url(#cyl-steel)" /><path d="M56 46.5 h4 l1.5 2.5 v7 l-1.5 2.5 h-4 z" fill="url(#cyl-brass)" /></g>
     <g class="cyl__port"><rect x="51" y="173" width="5" height="9" fill="url(#cyl-steel)" /><path d="M56 171.5 h4 l1.5 2.5 v7 l-1.5 2.5 h-4 z" fill="url(#cyl-brass)" /></g>
     <!-- Manometer på övre porten: visaren följer kolvens läge -->
-    <g class="cyl__gauge">
+    <g class="cyl__gauge" transform="translate(57 46) scale(1.5) translate(-57 -46)">
       <path d="M57 46 L62 30" stroke="url(#cyl-steel)" stroke-width="3" />
       <circle cx="66" cy="22" r="10" fill="url(#cyl-steel)" />
       <circle cx="66" cy="22" r="8" fill="#f4f5f7" stroke="#2b2f35" stroke-width=".6" />

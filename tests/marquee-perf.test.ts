@@ -15,7 +15,7 @@ describe('marquee stays smooth while scrolling', () => {
   it('does not pause when the pointer merely passes over it while scrolling', () => {
     expect(css).not.toMatch(/\.marquee:hover ul/);
   });
-  it('pauses on keyboard focus with enough specificity to win over the animation shorthand', () => {
-    expect(css).toMatch(/\.js-motion \.marquee\.is-ready:focus-within ul \{ animation-play-state: paused; \}/);
+  it('pauses on keyboard focus', () => {
+    expect(readFileSync('src/scripts/motion.ts', 'utf8')).toContain("m.matches(':focus-within')");
   });
 });

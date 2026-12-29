@@ -109,10 +109,8 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; }
 .marquee li { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: var(--step-0); letter-spacing: 0.04em; white-space: nowrap; display: flex; align-items: center; gap: 1.25rem; }
 .js-motion .marquee.is-ready li { font-size: var(--step-1); gap: var(--space-l); }
 .marquee li::after { content: ''; width: 0.55rem; height: 0.55rem; background: var(--yellow); transform: rotate(45deg); }
-.js-motion .marquee.is-ready ul { flex-wrap: nowrap; justify-content: flex-start; width: max-content; padding: 0; animation: marquee 40s linear infinite; will-change: transform; backface-visibility: hidden; }
+.js-motion .marquee.is-ready ul { flex-wrap: nowrap; justify-content: flex-start; width: max-content; padding: 0; will-change: transform; backface-visibility: hidden; }
 .js-motion .marquee.is-ready li { padding-right: var(--space-l); }
-.js-motion .marquee.is-ready:focus-within ul { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Fakta-rad */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); border-top: var(--line); border-bottom: var(--line); }

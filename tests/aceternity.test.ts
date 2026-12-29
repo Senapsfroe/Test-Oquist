@@ -13,8 +13,9 @@ describe('Aceternity-inspired effects', () => {
     expect(site.stock).toEqual(expect.arrayContaining(['Hydraulolja', 'Slangar', 'Kopplingar', 'O-ringar', 'Gasol', 'Plåt']));
   });
   it('marquee only scrolls under .js-motion and pauses on keyboard focus', () => {
-    expect(css).toMatch(/\.js-motion \.marquee\.is-ready ul \{[^}]*animation: marquee/);
-    expect(css).toMatch(/\.js-motion \.marquee\.is-ready:focus-within ul \{[^}]*animation-play-state: paused/);
+    const motion = readFileSync('src/scripts/motion.ts', 'utf8');
+    expect(css).toMatch(/\.js-motion \.marquee\.is-ready ul \{[^}]*will-change: transform/);
+    expect(motion).toContain("m.matches(':focus-within')");
   });
   it('card spotlight follows the pointer via CSS variables', () => {
     expect(css).toMatch(/\.card::before[^{]*\{[^}]*var\(--mx/);

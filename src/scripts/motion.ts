@@ -8,6 +8,13 @@ export const stickyProgress = (sectionTop: number, sectionH: number, stickyTop: 
 /** Index för det värde som ligger närmast y. */
 export const nearestIndex = (centers: number[], y: number) =>
   centers.reduce((best, c, i) => (Math.abs(c - y) < Math.abs(centers[best] - y) ? i : best), 0);
+/** Lagerbandets grundfart i px/s; skrollfart (px/s) läggs på med faktorn 0,15. */
+export const MARQUEE_SPEED = 45;
+export function marqueeStep(x: number, dt: number, scrollV: number, half: number): number {
+  if (half <= 0) return 0;
+  const w = (x - (MARQUEE_SPEED + scrollV * 0.15) * dt) % half; // (-half, half)
+  return w > 0 ? w - half : w;
+}
 export const shouldAnimate = (mq: { matches: boolean }) => !mq.matches;
 
 /** Sätter .js-motion på <html> och startar avslöjanden + cylinder-fallback. */
@@ -29,6 +36,28 @@ export function initMotion(): void {
     if (!ul) return;
     [...ul.children].forEach((li) => { const c = li.cloneNode(true) as HTMLElement; c.setAttribute('aria-hidden', 'true'); ul.appendChild(c); });
     m.classList.add('is-ready');
+    // Drivs av skript i stället för CSS: CSS-animationen fryser under skrollning i vissa
+    // Chromium-inbäddningar, medan requestAnimationFrame fortsätter.
+    let x = 0, half = 0, prev = 0, vis = false, raf = 0, v = 0, sy = scrollY, st = performance.now();
+    const measure = () => { half = ul.scrollWidth / 2; };
+    const frame = (now: number) => {
+      const dt = Math.min(0.05, (now - (prev || now)) / 1000); prev = now;
+      v *= 0.9;
+      if (!m.matches(':focus-within')) x = marqueeStep(x, dt, v, half);
+      ul.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      raf = vis ? requestAnimationFrame(frame) : 0;
+    };
+    addEventListener('scroll', () => {
+      const now = performance.now(), d = (now - st) / 1000;
+      if (d > 0) v = Math.max(-3000, Math.min(3000, (scrollY - sy) / d));
+      sy = scrollY; st = now;
+    }, { passive: true });
+    addEventListener('resize', measure, { passive: true });
+    new IntersectionObserver(([e]) => {
+      vis = e.isIntersecting;
+      if (vis && !raf) { prev = 0; raf = requestAnimationFrame(frame); }
+    }).observe(m);
+    measure();
   });
 
   // Card spotlight: skenet följer pekaren

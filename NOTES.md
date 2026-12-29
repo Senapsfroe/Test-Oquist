@@ -2,6 +2,11 @@
 
 Pilot för skillen kundhemsidor. Spec: `docs/superpowers/specs/2026-12-26-mitab-sajt-design.md` · Plan: `docs/superpowers/plans/2026-12-26-mitab-sajt.md`
 
+## Deploy (2026-12-30)
+- Live på Cloudflare Workers: https://mitab-sajt.senapsfroe.workers.dev (konto Senapsfroe, worker `mitab-sajt`)
+- Workers Builds: bygger automatiskt från GitHub-repot Senapsfroe/Test-Oquist, standardgrenen `mitab-sajt`. Bygge `npm run build`, deploy `npx wrangler deploy`.
+- Egen domän (mit-ab.se) är inte kopplad än.
+
 ## Status (2026-12-26)
 Alla sex uppgifter i planen är klara på grenen `mitab-sajt`. Inget är deployat ännu.
 

@@ -100,16 +100,18 @@ p { margin: 0 0 var(--space-s); max-width: 65ch; }
 @keyframes weld-spark { 0% { opacity: 1; translate: 0 0; scale: 1; } 55% { opacity: 1; translate: var(--dx) var(--dy); } 100% { opacity: 0; translate: calc(var(--dx) * 1.35) calc(var(--dy) + 26px); scale: 0.5; } }
 
 /* Lagerband (Aceternity Infinite Moving Cards) */
-.marquee { overflow: hidden; border-bottom: var(--line); padding-block: var(--space-m); }
-.js-motion .marquee.is-ready { mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+.marquee { overflow: hidden; border-bottom: var(--line); padding-block: var(--space-m); position: relative; }
+.js-motion .marquee.is-ready::before, .js-motion .marquee.is-ready::after { content: ''; position: absolute; inset-block: 0; width: 12%; z-index: 1; pointer-events: none; }
+.js-motion .marquee.is-ready::before { left: 0; background: linear-gradient(to right, var(--bg), transparent); }
+.js-motion .marquee.is-ready::after { right: 0; background: linear-gradient(to left, var(--bg), transparent); }
 .marquee ul { list-style: none; margin: 0; padding: 0 1.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-s) var(--space-l); }
 .marquee ul { gap: 0.5rem 1.25rem; }
 .marquee li { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: var(--step-0); letter-spacing: 0.04em; white-space: nowrap; display: flex; align-items: center; gap: 1.25rem; }
 .js-motion .marquee.is-ready li { font-size: var(--step-1); gap: var(--space-l); }
 .marquee li::after { content: ''; width: 0.55rem; height: 0.55rem; background: var(--yellow); transform: rotate(45deg); }
-.js-motion .marquee.is-ready ul { flex-wrap: nowrap; justify-content: flex-start; width: max-content; padding: 0; animation: marquee 40s linear infinite; }
+.js-motion .marquee.is-ready ul { flex-wrap: nowrap; justify-content: flex-start; width: max-content; padding: 0; animation: marquee 40s linear infinite; will-change: transform; backface-visibility: hidden; }
 .js-motion .marquee.is-ready li { padding-right: var(--space-l); }
-.marquee:hover ul, .marquee:focus-within ul { animation-play-state: paused; }
+.js-motion .marquee.is-ready:focus-within ul { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Fakta-rad */

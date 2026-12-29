@@ -8,7 +8,7 @@ describe('design improvements 2026-12-26', () => {
   it('marquee only fades its edges while it scrolls', () => {
     const base = css.match(/\n\.marquee \{[^}]*\}/)?.[0] ?? '';
     expect(base).not.toContain('mask-image');
-    expect(css).toMatch(/\.js-motion \.marquee\.is-ready \{[^}]*mask-image/);
+    expect(css).toMatch(/\.js-motion \.marquee\.is-ready::before[^{]*\{[^}]*position: absolute/);
   });
   it('services are two columns around a centred cylinder on wide screens', () => {
     expect(css).toMatch(/@media \(min-width: 1000px\) \{[^@]*\.service-list \{[^}]*grid-template-columns: 1fr 1fr/);

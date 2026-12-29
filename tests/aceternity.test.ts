@@ -12,9 +12,9 @@ describe('Aceternity-inspired effects', () => {
   it('stock marquee uses only items stated on the client site', () => {
     expect(site.stock).toEqual(expect.arrayContaining(['Hydraulolja', 'Slangar', 'Kopplingar', 'O-ringar', 'Gasol', 'Plåt']));
   });
-  it('marquee only scrolls under .js-motion and pauses on hover', () => {
+  it('marquee only scrolls under .js-motion and pauses on keyboard focus', () => {
     expect(css).toMatch(/\.js-motion \.marquee\.is-ready ul \{[^}]*animation: marquee/);
-    expect(css).toMatch(/\.marquee:hover ul[^{]*\{[^}]*animation-play-state: paused/);
+    expect(css).toMatch(/\.js-motion \.marquee\.is-ready:focus-within ul \{[^}]*animation-play-state: paused/);
   });
   it('card spotlight follows the pointer via CSS variables', () => {
     expect(css).toMatch(/\.card::before[^{]*\{[^}]*var\(--mx/);
